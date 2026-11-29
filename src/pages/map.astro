@@ -58,7 +58,7 @@ sectionPath.galleries = '/galleries/';
   const colorOf = Object.fromEntries(groups.map((g) => [g.key, g.color]));
   const PLAZA = [32.27433, -106.79544];
 
-  const map = L.map(el, { scrollWheelZoom: false, tap: true }).setView(PLAZA, 17);
+  const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 }).setView(PLAZA, 17);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -90,10 +90,12 @@ sectionPath.galleries = '/galleries/';
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.group === key));
     if (!fit) return;
     map.closePopup();
+    // The page can change width after the map first draws (fonts, scrollbar), so measure again first.
+    map.invalidateSize();
     if (key === 'all') { map.setView(PLAZA, 17); return; }
     const pts = pins.filter((p) => p.g === key).map((p) => [p.lat, p.lng]);
     if (pts.length === 1) map.setView(pts[0], 17);
-    else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
+    else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.08), { padding: [36, 36], maxZoom: 17 });
   };
   for (const b of buttons) {
     b.addEventListener('click', () => {
@@ -104,11 +106,16 @@ sectionPath.galleries = '/galleries/';
 
   const only = q.get('show');
   const place = q.get('place');
-  if (only && layers[only]) show(only);
-  if (place && bySlug[place]) {
-    map.setView(bySlug[place].getLatLng(), 18);
-    bySlug[place].openPopup();
-  }
+  // Wait for the page to finish laying out before fitting the map to a section or a place.
+  const start = () => {
+    map.invalidateSize();
+    if (only && layers[only]) show(only);
+    if (place && bySlug[place]) {
+      map.setView(bySlug[place].getLatLng(), 18);
+      bySlug[place].openPopup();
+    }
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
 </script>
 
 <style>
