@@ -36,8 +36,9 @@ sectionPath.galleries = '/galleries/';
   </section>
   <div class="wrap">
     <div class="legend" role="group" aria-label="Show on the map">
+      <button type="button" class="legend__btn" data-group="all" aria-pressed="true">All <span class="legend__n">{pins.length}</span></button>
       {GROUPS.filter((g) => counts[g.key]).map((g) => (
-        <button type="button" class="legend__btn" data-group={g.key} aria-pressed="true">
+        <button type="button" class="legend__btn" data-group={g.key} aria-pressed="false">
           <span class="dot" style={`--pin:${g.color}`} aria-hidden="true"></span>{g.label} <span class="legend__n">{counts[g.key]}</span>
         </button>
       ))}
@@ -82,30 +83,28 @@ sectionPath.galleries = '/galleries/';
 
   const q = new URLSearchParams(location.search);
   const buttons = [...document.querySelectorAll('.legend__btn')];
-  const setShown = (keys) => {
-    for (const b of buttons) {
-      const on = keys.includes(b.dataset.group);
-      b.setAttribute('aria-pressed', String(on));
-      const layer = layers[b.dataset.group];
-      if (layer) on ? layer.addTo(map) : layer.remove();
-    }
+  // One kind at a time: a button shows only that kind and fits the map to it.
+  // "All" (or clicking the selected kind again) brings everything back, centered on the plaza.
+  const show = (key, fit = true) => {
+    for (const [g, layer] of Object.entries(layers)) (key === 'all' || g === key) ? layer.addTo(map) : layer.remove();
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.group === key));
+    if (!fit) return;
+    map.closePopup();
+    if (key === 'all') { map.setView(PLAZA, 17); return; }
+    const pts = pins.filter((p) => p.g === key).map((p) => [p.lat, p.lng]);
+    if (pts.length === 1) map.setView(pts[0], 17);
+    else if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
   };
   for (const b of buttons) {
     b.addEventListener('click', () => {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', String(on));
-      const layer = layers[b.dataset.group];
-      if (layer) on ? layer.addTo(map) : layer.remove();
+      const key = b.dataset.group;
+      show(b.getAttribute('aria-pressed') === 'true' && key !== 'all' ? 'all' : key);
     });
   }
 
-  const show = q.get('show');
+  const only = q.get('show');
   const place = q.get('place');
-  if (show && layers[show]) {
-    setShown([show]);
-    const pts = pins.filter((p) => p.g === show).map((p) => [p.lat, p.lng]);
-    if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
-  }
+  if (only && layers[only]) show(only);
   if (place && bySlug[place]) {
     map.setView(bySlug[place].getLatLng(), 18);
     bySlug[place].openPopup();
@@ -121,8 +120,9 @@ sectionPath.galleries = '/galleries/';
   .lede { font-size: 1.1875rem; margin-top: 16px; color: var(--dm-ink-soft); }
   .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px 16px; }
   .legend__btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--dm-ink); background: var(--dm-plaster); border: 1.5px solid var(--dm-ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-  .legend__btn[aria-pressed='false'] { opacity: 0.5; border-style: dashed; }
-  .legend__btn[aria-pressed='false'] .dot { background: transparent; }
+  .legend__btn[aria-pressed='true'] { background: var(--dm-ink); color: var(--dm-plaster); }
+  .legend__btn[aria-pressed='true'] .legend__n { color: var(--dm-adobe); }
+  .legend__btn[aria-pressed='true'] .dot { border-color: var(--dm-plaster); }
   .legend__n { font-weight: 400; color: var(--dm-muted); }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pin); border: 2px solid var(--pin); }
   .map { height: min(70vh, 640px); min-height: 380px; border-radius: var(--dm-radius); overflow: hidden; border: 1.5px solid var(--dm-ink); background: var(--dm-adobe); }
