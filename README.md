@@ -31,7 +31,7 @@ Every change pushed to `main` is rebuilt and published by Cloudflare automatical
 Owners use https://discovermesilla.com/add-your-business/ (or "Claim or update this listing" on any listing page). It's the Tally form **Add or update your Mesilla business** (https://tally.so/forms/6DN55O). Each submission:
 
 - emails you (Tally notification), and
-- lands in Notion **Places** with **Site Status = Submitted** and **Request** set. Nothing shows on the site until you approve.
+- lands in Notion **Places** with **Request** set and **Site Status** empty. Nothing shows on the site until you set it to Approved. (Tally can only fill text fields from a fixed value, so it can't set Site Status itself.) Filter Places by Request is not empty to see what's waiting.
 
 To approve:
 
