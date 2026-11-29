@@ -113,6 +113,8 @@ async function syncPlaces() {
       notice: value(page, 'Notice'),
       photoAlt: value(page, 'Photo Description'),
       photoCredit: value(page, 'Photo Credit'),
+      lat: value(page, 'Latitude'),
+      lng: value(page, 'Longitude'),
     };
     if (!raw.name || !raw.category) continue;
     const place = shapePlace(raw);
@@ -143,7 +145,9 @@ async function syncGalleries() {
   const galleries = pages.map((page) => {
     const name = value(page, 'Name');
     const slug = value(page, 'Slug') || slugify(name);
-    return { name, type: value(page, 'Type'), address: value(page, 'Address'), url: `${ART_TRAIL}/galleries/${slug}/` };
+    const lat = value(page, 'Latitude');
+    const lng = value(page, 'Longitude');
+    return { name, type: value(page, 'Type'), address: value(page, 'Address'), url: `${ART_TRAIL}/galleries/${slug}/`, lat: lat === '' ? null : lat, lng: lng === '' ? null : lng };
   }).filter((g) => g.name).sort((a, b) => a.name.localeCompare(b.name));
   if (!galleries.length) throw new Error('no Mesilla galleries came back');
   await save('galleries.json', galleries);

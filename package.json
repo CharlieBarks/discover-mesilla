@@ -10,9 +10,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@fontsource/young-serif": "^5.3.0",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
-    "astro": "^7.4.2"
+    "@fontsource/young-serif": "^5.3.0",
+    "astro": "^7.4.2",
+    "leaflet": "^1.9.4"
   },
   "engines": {
     "node": ">=20"

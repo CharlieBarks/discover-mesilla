@@ -29,6 +29,7 @@ const jsonLd = [{
     <p class="eyebrow">{section.title}</p>
     <h1>{section.h1}</h1>
     <p class="lede">{section.intro}</p>
+    <p class="map-link"><a href={`/map/?show=${section.key}`}>See them all on the map</a></p>
   </section>
   <div class="wrap section-list">
     {groups.map((g) => (
@@ -48,6 +49,7 @@ const jsonLd = [{
 </Layout>
 
 <style>
+  .map-link { margin-top: 12px; font-weight: 600; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
   .crumbs a { color: var(--dm-muted); }
   .section-head { padding-block: 24px 40px; }

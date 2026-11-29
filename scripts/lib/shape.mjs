@@ -54,5 +54,8 @@ export function shapePlace(raw) {
     photo: '',
     photoAlt: (raw.photoAlt || '').trim(),
     photoCredit: (raw.photoCredit || '').trim(),
+    // Map pin (Notion Latitude / Longitude). Places without both stay off the map.
+    lat: typeof raw.lat === 'number' ? raw.lat : null,
+    lng: typeof raw.lng === 'number' ? raw.lng : null,
   };
 }
