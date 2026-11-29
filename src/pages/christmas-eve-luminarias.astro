@@ -1,0 +1,126 @@
+---
+// Christmas Eve luminarias on Mesilla Plaza: the site's biggest search moment of the year.
+// Facts here are checked against the sources listed in SITE.md. Never add a start time,
+// road closure or shuttle we haven't confirmed for this year: set THIS_YEAR below instead.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { SITE, utm } from '../lib/site.js';
+import hero from '../assets/plaza-gazebo-basilica.jpg';
+
+// Fill these in once the Town of Mesilla confirms this year's details. While `time` is empty,
+// the page says times are coming and points to the newsletter. Christmas Eve 2026 is a Thursday.
+const THIS_YEAR = {
+  year: 2026,
+  day: 'Thursday, December 24',
+  time: '', // e.g. '5 to 7 p.m.' once confirmed
+};
+
+const title = 'Christmas Eve Luminarias on Mesilla Plaza';
+const description = 'Thousands of luminarias, carols around the tree and the whole town out on the plaza. When to arrive, where to park and where to eat for Christmas Eve in Old Mesilla.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    author: { '@type': 'Person', name: 'Charlie Barks' },
+    mainEntityOfPage: `${SITE.url}/christmas-eve-luminarias/`,
+    image: `${SITE.url}/img/plaza-gazebo-basilica.jpg`,
+    dateModified: '2026-11-29',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Plan a visit', item: `${SITE.url}/plan-your-visit/` },
+      { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}/christmas-eve-luminarias/` },
+    ],
+  },
+];
+---
+<Layout title={title} description={description} jsonLd={jsonLd} image="/img/plaza-gazebo-basilica.jpg" imageAlt="The gazebo on Mesilla Plaza with the Basilica of San Albino behind" type="article">
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/plan-your-visit/">Plan a visit</a></nav>
+    <p class="eyebrow">Christmas Eve in Old Mesilla</p>
+    <h1>The best night of the year on Mesilla Plaza</h1>
+    <p class="lede">Forget the drive-by light displays. On Christmas Eve, Mesilla lines its streets with thousands of little paper-bag lanterns, and the whole town walks to the plaza to sing.</p>
+    <p class="article__meta">By Charlie Barks · Updated November 29, 2026</p>
+    <Image src={hero} alt="The gazebo on Mesilla Plaza with the Basilica of San Albino behind" widths={[480, 760, 1011]} sizes="(max-width: 900px) 100vw, 860px" loading="eager" class="hero" />
+  </section>
+
+  <div class="wrap">
+    <div class="prose body">
+      <div class="facts">
+        <p><strong>When:</strong> Christmas Eve, {THIS_YEAR.day}, {THIS_YEAR.year}{THIS_YEAR.time ? `, ${THIS_YEAR.time}` : ', starting around dusk'}.</p>
+        <p><strong>Where:</strong> <a href="/place/mesilla-plaza/">Mesilla Plaza</a> and along Avenida de Mesilla leading in.</p>
+        <p><strong>Cost:</strong> Free. Bring the whole family.</p>
+        {!THIS_YEAR.time && <p class="facts__note">This year's exact times aren't posted yet. I'll share them in the <a href="#signup">Live Love Las Cruces newsletter</a> the minute the town confirms.</p>}
+      </div>
+
+      <h2>What it is</h2>
+      <p>Luminarias are simple: a paper bag, a scoop of sand, a candle. Line up a few thousand of them along adobe walls and rooftops and you get the most beautiful night in southern New Mexico. (Up north they call them farolitos. Down here, they're luminarias, and we will die on this hill.)</p>
+      <p>The Town of Mesilla has been doing this since the 1960s. The luminarias glow all along Avenida de Mesilla, lighting the way to the plaza, where local musical groups lead the crowd in old familiar carols around the Christmas tree. The Mesilla Fire Department holds its candlelight vigil honoring fallen service members, and there's usually hot chocolate and cookies going around.</p>
+      <p>It isn't a show you watch. It's a whole town out on the plaza together, and you're invited.</p>
+
+      <h2>When to get there</h2>
+      <p>Early. The sun goes down around 5 on Christmas Eve, and the best moment is that blue hour when the candles first catch and the sky over the basilica is still glowing.</p>
+      <p>Plan to arrive at least 30 to 45 minutes before things start so you can park, grab a cocoa and find your spot near the gazebo. If you come late, you'll still see the luminarias, but you'll be singing from the back.</p>
+
+      <h2>Parking and getting around</h2>
+      <p>This is the busiest night of the year on the plaza, so think "park once, walk everywhere."</p>
+      <ul>
+        <li><strong>Come early</strong> and take the first legal spot you find on the side streets. Don't circle the plaza hoping for a miracle.</li>
+        <li><strong>Mind the luminarias.</strong> They're on the ground, on walls and on curbs. Watch your step, keep little ones close and keep scarves away from the candles.</li>
+        <li><strong>Respect the neighbors.</strong> People live here. Don't block driveways.</li>
+        <li><strong>Carpool or get dropped off</strong> if you can. Fewer cars means more time on the plaza.</li>
+      </ul>
+      <p class="note">I haven't confirmed this year's road closures, shuttle or official parking lots. If the town announces any, they'll be here and in the newsletter.</p>
+
+      <h2>Where to eat before (or after)</h2>
+      <p>Make it a whole evening: dinner, then the walk to the plaza. Christmas Eve hours change a lot, and plenty of kitchens close early so their crews can be with family. <strong>Call ahead and book</strong> if they take reservations.</p>
+      <ul class="eats">
+        <li><a href="/restaurants/la-posta-de-mesilla/">La Posta de Mesilla</a>: the plaza classic, in a building older than New Mexico statehood. Steps from the luminarias.</li>
+        <li><a href="/restaurants/don-felix-cafe/">Don Félix Café</a>: right off the plaza on Calle de Parian, easy to walk to the tree after.</li>
+        <li><a href="/restaurants/andele-restaurant/">Andele Restaurant</a>: a local go-to a couple of blocks north of the plaza.</li>
+        <li><a href="/restaurants/salud-de-mesilla/">Salud! de Mesilla</a>: on Avenida de Mesilla, right on the luminaria route in.</li>
+        <li><a href="/restaurants/paisano-cafe/">Paisano Cafe</a>: a short drive from the plaza if the spots right on it are booked.</li>
+      </ul>
+      <p>More ideas on our full <a href="/eat/">where to eat in Mesilla</a> list.</p>
+
+      <h2>Make a day of it</h2>
+      <p>Get there in the afternoon and do some last-minute shopping in the plaza's shops and galleries. Little local gifts beat anything from a big-box store. Start with <a href="/shop/">where to shop</a> and the <a href="/galleries/">Mesilla galleries</a>, then grab a bite and walk over as the candles go up.</p>
+      <p>Staying over? Our <a href="/stay/">places to stay</a> list has spots close to the plaza.</p>
+
+      <h2>A few insider tips</h2>
+      <ul>
+        <li><strong>Dress warm.</strong> December nights in the Mesilla Valley get cold fast once the sun drops. Layers, a hat and gloves.</li>
+        <li><strong>Bring a thermos</strong> if you're a cocoa purist.</li>
+        <li><strong>Learn the second verse.</strong> Everybody knows the first one. Be the hero who knows the second.</li>
+        <li><strong>Leave the drone at home</strong> and take your photos from the edges of the crowd. The best shot is the basilica framed by luminarias.</li>
+        <li><strong>Going to Mass?</strong> Check the Basilica of San Albino directly for this year's Christmas Eve Mass times.</li>
+      </ul>
+
+      <p>Christmas Eve on the plaza is the night I'd show any first-time visitor to understand why we love this town. Come early, sing loud, and say hi if you see me out there.</p>
+      <p>For everything else happening around Las Cruces over the holidays, check the <a href={utm(SITE.eventsUrl, 'luminarias')}>Live Love Las Cruces events calendar</a>.</p>
+    </div>
+  </div>
+  <Signup from="luminarias" heading="Get this year's luminaria times in your inbox." />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 32px; max-width: 900px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .head .lede { margin-top: 20px; }
+  .article__meta { margin-top: 16px; font-size: 0.875rem; color: var(--dm-muted); }
+  .hero { margin-top: 28px; width: 100%; height: auto; border-radius: var(--dm-radius); border-bottom-right-radius: 120px; }
+  .body { padding-bottom: var(--dm-section); font-size: 1.125rem; }
+  .facts { padding: 20px 24px; border-radius: var(--dm-radius); background: var(--dm-adobe); border-left: 6px solid var(--dm-chile); }
+  .facts p + p { margin-top: 6px; }
+  .facts__note, .note { font-size: 1rem; color: var(--dm-muted); }
+  .facts__note { margin-top: 12px !important; }
+</style>
