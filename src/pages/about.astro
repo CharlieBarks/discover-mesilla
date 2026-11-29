@@ -17,7 +17,7 @@ import { SITE, SPONSOR, utm, subscribeLink } from '../lib/site.js';
       <p><a href={subscribeLink('about-logo')}><img src={SPONSOR.logoOnLight} alt={SPONSOR.name} width="240" height="60" class="logo" /></a></p>
       <p>Discover Mesilla is part of a small family of local sites: the <a href={utm(SITE.artTrailUrl, 'about')}>Las Cruces Art Trail</a> for galleries and artists, <a href={utm(SITE.liveUrl, 'about')}>Las Cruces Live</a> for musicians and venues, and the <a href={utm(SITE.eventsUrl, 'about')}>events calendar</a>.</p>
       <h2>Own a business in Mesilla?</h2>
-      <p>Listings are free. If something here is wrong or your business is missing, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> and we'll fix it.</p>
+      <p>Listings are free. If your business is missing or something on your page is wrong, <a href="/add-your-business/">add or claim your business here</a>, or email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
     </div>
   </div>
   <Signup from="about" />

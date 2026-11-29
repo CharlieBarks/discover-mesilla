@@ -20,14 +20,14 @@
 /business-showcase/  /  301
 
 # Old forms and pages (add/claim business comes later)
-/suggest-a-business/  /about/  301
-/claim-business/  /about/  301
-/add-business/  /about/  301
+/suggest-a-business/  /add-your-business/  301
+/claim-business/  /add-your-business/  301
+/add-business/  /add-your-business/  301
 /advertising/  /about/  301
 /contact/  /about/  301
 /about-us/  /about/  301
 /live-love-las-cruces-your-go-to-guide-for-mesilla-las-cruces-events-live-music-real-community-connections/  /about/  301
-/boost-your-business-visibility-with-a-free-listing-on-discover-mesilla/  /about/  301
+/boost-your-business-visibility-with-a-free-listing-on-discover-mesilla/  /add-your-business/  301
 /newsletter-signup/  https://livelovelascruces.com/subscribe?utm_source=discovermesilla  301
 /newsletter_success/  /  301
 /disclaimer/  /privacy/  301

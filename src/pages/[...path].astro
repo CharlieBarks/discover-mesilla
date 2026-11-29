@@ -107,7 +107,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
               {page.paragraphs.map((p) => <p>{p}</p>)}
             </div>
             {place.music && (
-              <p class="listing__music">Live music here. <a class="text-link" href={utm(place.music, place.slug)}>See {place.name} on Las Cruces Live</a></p>
+              <p class="listing__music">Live music here. <a class="text-link" href={utm(place.music, place.slug)}>See who's playing on Las Cruces Live</a></p>
             )}
           </div>
           <aside class="listing__card" aria-label={`${place.name} details`}>
@@ -125,6 +125,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
               {place.facebook && <a class="btn" data-tone="line" href={out(place.facebook, place.slug)}>Facebook</a>}
             </div>
             {place.photoCredit && place.photo && <p class="listing__credit">Photo: {place.photoCredit}</p>}
+            <p class="listing__claim">Is this your business? <a href={`/add-your-business/?listing=${encodeURIComponent(place.slug)}&business=${encodeURIComponent(place.name)}`}>Claim or update this listing</a></p>
           </aside>
         </div>
       </div>
@@ -175,6 +176,8 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
   .listing__body { margin-top: 24px; max-width: 62ch; color: var(--dm-ink-soft); font-size: 1.125rem; }
   .listing__body p + p { margin-top: 1em; }
   .listing__music { margin-top: 24px; font-weight: 600; }
+  .listing__claim { margin-top: 20px; font-size: 0.875rem; color: var(--dm-muted); }
+  .listing__claim a { color: inherit; }
   .listing__card { flex: 1 1 340px; min-width: 0; max-width: 460px; background: var(--dm-adobe); border-radius: var(--dm-radius); overflow: hidden; }
   .listing__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .listing__poster { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 24px; background: var(--dm-ink); color: var(--dm-plaster); text-align: center; border-bottom: 6px double var(--dm-sun); }
