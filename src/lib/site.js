@@ -51,7 +51,8 @@ const LOCAL_PHOTOS = {
   'billy-the-kid-marker': { src: '/img/courthouse-billy-the-kid.jpg', alt: 'The old courthouse on Mesilla Plaza, now the Billy the Kid Gift Shop, with the Billy the Kid sign by the door' },
 };
 
-// Places with a Las Cruces Live page (matched by name) get a "Live music here" link.
+// Places with a Las Cruces Live page get a "Live music here" link, matched by name, or by Slug when
+// the names differ (e.g. "NM Vintage Wine, Beers, Spirits & Cigars" keeps Slug nm-vintage-wines).
 const musicByKey = new Map(musicRaw.venues.map((v) => [v.key || normalName(v.name), v]));
 
 export const places = placesRaw.map((p) => {
@@ -60,7 +61,7 @@ export const places = placesRaw.map((p) => {
     ...p,
     photo: p.photo || local?.src || '',
     photoAlt: p.photoAlt || local?.alt || (p.photo ? `${p.name} in Mesilla` : ''),
-    music: musicByKey.get(normalName(p.name))?.url || '',
+    music: (musicByKey.get(normalName(p.name)) || musicByKey.get(p.slug))?.url || '',
   };
 });
 
