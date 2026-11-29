@@ -5,6 +5,9 @@
 # Galleries now live on the Las Cruces Art Trail (one page per gallery across the sites)
 /business/galeri-azul-inc/  https://lascrucesarttrail.com/galleries/galeri-azul/?utm_source=discovermesilla  301
 /place/mesilla-valley-fine-arts-gallery/  https://lascrucesarttrail.com/galleries/mesilla-valley-fine-arts-gallery/?utm_source=discovermesilla  301
+
+# Closed places: send the old page to whatever replaced it
+/restaurants/don-felix-cafe/  /restaurants/avion-mesilla/  301
 /arts-and-culture/  /galleries/  301
 
 # Old section pages
