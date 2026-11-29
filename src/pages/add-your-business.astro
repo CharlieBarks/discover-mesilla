@@ -1,0 +1,64 @@
+---
+// Add or claim a business. The form is Tally ("Add or update your Mesilla business", form 6DN55O);
+// each answer lands in Notion Places as Site Status = Submitted, Request = what they asked for.
+// Charlie approves in Notion (see README "Add your business"). A claim link from a listing page
+// passes ?listing=<slug>&business=<name>, which this page hands on to the form.
+import Layout from '../layouts/Layout.astro';
+import { SITE, utm } from '../lib/site.js';
+
+const FORM = 'https://tally.so/embed/6DN55O?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+---
+<Layout
+  title="Add or claim your Mesilla business"
+  description="Own a shop, restaurant or place to stay in Old Mesilla? Add it to Discover Mesilla for free, or update your listing."
+>
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">For Mesilla businesses</p>
+    <h1>Add or claim your business</h1>
+    <p class="lede">Listings on Discover Mesilla are free. Tell me about your place, or fix what's on your page now, and I'll get it live, usually within a few days.</p>
+    <p class="claim-note" id="claim-note" hidden>You're updating <b id="claim-name"></b>. Pick <b>Claim or update my listing</b> below and tell me what to change.</p>
+  </section>
+  <div class="wrap">
+    <div class="form-wrap">
+      <iframe id="dm-form" data-tally-src={FORM} loading="lazy" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" title="Add or update your Mesilla business"></iframe>
+      <noscript><p><a href="https://tally.so/r/6DN55O">Open the form</a></p></noscript>
+    </div>
+    <p class="aside">Run a gallery or make art? Get on the <a href={utm(`${SITE.artTrailUrl}/list-your-art/`, 'add-your-business')}>Las Cruces Art Trail</a> instead, and you'll show up here too. Questions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  </div>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var frame = document.getElementById('dm-form');
+    var extra = [];
+    ['listing', 'business'].forEach(function (k) {
+      var v = (q.get(k) || '').slice(0, 120);
+      if (v) extra.push(k + '=' + encodeURIComponent(v));
+    });
+    if (extra.length) frame.setAttribute('data-tally-src', frame.getAttribute('data-tally-src') + '&' + extra.join('&'));
+    var name = (q.get('business') || '').slice(0, 120);
+    if (name) {
+      document.getElementById('claim-name').textContent = name;
+      document.getElementById('claim-note').hidden = false;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js';
+    s.onload = function () { if (window.Tally) window.Tally.loadEmbeds(); };
+    s.onerror = function () { frame.src = frame.getAttribute('data-tally-src'); };
+    document.body.appendChild(s);
+  })();
+</script>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 8px; max-width: 760px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .lede { font-size: 1.1875rem; margin-top: 16px; color: var(--dm-ink-soft); }
+  .claim-note { margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--dm-adobe); }
+  .form-wrap { max-width: 760px; }
+  .form-wrap iframe { display: block; border: 0; }
+  .aside { max-width: 760px; margin-block: 24px var(--dm-section); color: var(--dm-muted); }
+</style>

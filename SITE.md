@@ -8,9 +8,11 @@ A local's visitor guide to Old Mesilla and the plaza: where to shop, eat and sta
 
 **Primary goal: Live Love Las Cruces newsletter signups.** Secondary: send visitors to the Las Cruces Art Trail and Las Cruces Live. Live Love Las Cruces is the presenting sponsor (logo in the top bar and footer).
 
-- Live: https://discovermesilla.com (still the old WordPress site until cutover; see README "Going live")
+- Live: https://discovermesilla.com
 - New site before cutover: the `discover-mesilla` Worker's workers.dev address (kept out of Google by `public/_headers`)
-- No preview site, edit links, claim flow or Review queue yet. Add/claim business is planned for later (Charlie, Nov 29, 2026).
+- Live on discovermesilla.com since Nov 29, 2026 (domain in the LLLC Cloudflare account, email forwarded to charlie@livelovelascruces.com).
+- **Add / claim a business (light version, Nov 29, 2026):** `/add-your-business/` embeds the Tally form "Add or update your Mesilla business" (`6DN55O`). Every listing page links to it as "Claim or update this listing" with `?listing=<slug>&business=<name>`, passed on to the form's hidden fields. Tally sends each answer into Notion Places (Site Status = Submitted, Request = Add my business / Claim or update my listing, owner fields filled) and emails Charlie. Charlie approves in Notion and presses Publish (README "Add your business"). No preview site, private edit links, Review queue or Trusted Editors (that's the full Las Cruces Live version, if it's ever needed).
+- **Restaurants and bars with live music get their own listing here** (Charlie, Nov 29, 2026), with "See who's playing on Las Cruces Live" for the schedule. The homepage's live-music spots link to their Discover Mesilla page when there is one, otherwise to Las Cruces Live.
 
 ## Data
 
@@ -59,6 +61,7 @@ Signature details: the double rule under the header, the dotted-leader "ledger" 
 
 ## Feature answers (AGENTS.md "Before a feature is done")
 
+0. **Add / claim form:** (1) a submission is in Notion and Charlie's inbox right away; it shows on the site only after he approves it and the site rebuilds (Publish). (2) No schedule. (3) Tally emails every submission to Charlie, so nothing sits unseen; if the Tally to Notion connection breaks, the emails still arrive. (4) Nothing else depends on it. (5) No keys in the repo; the Tally to Notion connection lives in Tally's Integrations tab.
 1. **When does the live site show a Notion change?** On the next build. Cloudflare builds on every push to `main`. For Notion edits, use the Cloudflare deploy hook (README "Keys and tokens") or push any change. No scheduled rebuild yet.
 2. **Late schedules:** none yet. If listings start changing often, add a daily Worker cron that calls the deploy hook, like Las Cruces Live's intake Worker.
 3. **Failures:** a failed Notion sync fails the build, and Cloudflare keeps the last good version. Not yet in the daily health check: add it.

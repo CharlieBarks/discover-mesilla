@@ -26,6 +26,21 @@ Every change pushed to `main` is rebuilt and published by Cloudflare automatical
 
 **History articles** are Markdown files in `src/content/articles/`. The file name is the address.
 
+## Add your business (owner submissions)
+
+Owners use https://discovermesilla.com/add-your-business/ (or "Claim or update this listing" on any listing page). It's the Tally form **Add or update your Mesilla business** (https://tally.so/forms/6DN55O). Each submission:
+
+- emails you (Tally notification), and
+- lands in Notion **Places** with **Site Status = Submitted** and **Request** set. Nothing shows on the site until you approve.
+
+To approve:
+
+- **Add my business:** check the row (fix the Category, pick an Area, add Latitude/Longitude so the map link works, tidy the description, keep it the owner's words), set Photo Rights to *Owner provided* only if Photo Permission is ticked, then set **Site Status = Approved**.
+- **Claim or update my listing:** **Claims Listing** says which listing (its Slug). Copy the changes and the Owner Name / Owner Email onto that listing, then set the submission row to **Hidden**.
+- Then **publish**: Cloudflare > Workers & Pages > discover-mesilla > Deployments > the top build's ••• > Retry build (or ask Claude). The site updates in about a minute.
+
+The Tally to Notion connection is set in the form's Integrations tab (https://tally.so/forms/6DN55O/integrations). If it ever breaks, the emails still arrive.
+
 ## Keys and tokens (Cloudflare > Workers & Pages > discover-mesilla > Settings > Build > Variables and secrets)
 
 - `NOTION_TOKEN`: a Notion integration that can read the **Discover Mesilla** page (Places) and the **Art Showcase (Las Cruces & Mesilla)** page (Art Venues). In Notion, open each page > ••• > Connections > add the integration. Without it, builds use the JSON saved in `src/data/`. You can reuse the Las Cruces Live integration: just connect it to the Discover Mesilla page too.

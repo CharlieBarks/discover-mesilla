@@ -107,7 +107,14 @@ export const galleries = galleriesRaw;
 
 // Mesilla venues on Las Cruces Live shown on the homepage, in this order. Hand-edited.
 const MESILLA_MUSIC = ['madelyns-mesilla', 'nm-vintage-wines', 'la-posta-de-mesilla', 'palacio-bar', 'the-bean-at-josefinas', 'hacienda-de-mesilla'];
-export const musicVenues = MESILLA_MUSIC.map((key) => musicRaw.venues.find((v) => v.key === key)).filter(Boolean);
+// Each spot links to its own Discover Mesilla page when it has one (the music schedule is linked
+// from there); spots without a listing here link straight to Las Cruces Live.
+export const musicVenues = MESILLA_MUSIC.map((key) => musicRaw.venues.find((v) => v.key === key))
+  .filter(Boolean)
+  .map((v) => {
+    const place = places.find((p) => p.music === v.url);
+    return { name: place?.name || v.name, href: place ? place.path : utm(v.url, 'home-music'), local: Boolean(place) };
+  });
 
 // Sponsor of the whole site (top bar and footer).
 export const SPONSOR = {

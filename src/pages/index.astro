@@ -13,7 +13,7 @@ const count = (key) => inSection(key).length;
 const LEDGER = [
   ...SECTIONS.map((s) => ({ href: s.path, label: s.title, count: count(s.key) })),
   { href: '/galleries/', label: 'Galleries', note: 'on the Las Cruces Art Trail', count: galleries.length },
-  { href: '/#music', label: 'Live music spots', note: 'on Las Cruces Live', count: musicVenues.length },
+  { href: '/#music', label: 'Live music spots', note: 'with their schedules', count: musicVenues.length },
 ];
 const billy = articles.find((a) => a.slug.startsWith('billy-the-kid'));
 const walk = articles.find((a) => a.slug.startsWith('a-walk-through-time'));
@@ -108,7 +108,7 @@ const jsonLd = [
       <h2 id="music-h">Patio sets and plaza nights</h2>
       <p class="muted-strong">Mesilla catches local acts at these spots. Who's playing this week is in Thursday's newsletter.</p>
       <ul class="duo__list duo__list--inline">
-        {musicVenues.map((v) => <li><a href={utm(v.url, 'home-music')}>{v.name}</a></li>)}
+        {musicVenues.map((v) => <li><a href={v.href}>{v.name}</a></li>)}
       </ul>
       <a class="text-link" href={utm(SITE.liveUrl, 'home-music')}>Meet the musicians on Las Cruces Live</a>
     </div>
