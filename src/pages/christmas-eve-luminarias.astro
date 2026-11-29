@@ -6,7 +6,9 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Signup from '../components/Signup.astro';
 import { SITE, utm } from '../lib/site.js';
-import hero from '../assets/plaza-gazebo-basilica.jpg';
+// Night photo shared by the Town of Mesilla on Facebook; Charlie OK'd using it with credit (Nov 29, 2026).
+import hero from '../assets/mesilla-christmas-luminarias.jpg';
+const heroAlt = 'Luminarias glowing along the walkways of Mesilla Plaza at night, with the Basilica of San Albino and holiday lights behind';
 
 // Fill these in once the Town of Mesilla confirms this year's details. While `time` is empty,
 // the page says times are coming and points to the newsletter. Christmas Eve 2026 is a Thursday.
@@ -27,7 +29,7 @@ const jsonLd = [
     description,
     author: { '@type': 'Person', name: 'Charlie Barks' },
     mainEntityOfPage: `${SITE.url}/christmas-eve-luminarias/`,
-    image: `${SITE.url}/img/plaza-gazebo-basilica.jpg`,
+    image: `${SITE.url}/img/mesilla-christmas-luminarias.jpg`,
     dateModified: '2026-11-29',
   },
   {
@@ -41,14 +43,17 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={title} description={description} jsonLd={jsonLd} image="/img/plaza-gazebo-basilica.jpg" imageAlt="The gazebo on Mesilla Plaza with the Basilica of San Albino behind" type="article">
+<Layout title={title} description={description} jsonLd={jsonLd} image="/img/mesilla-christmas-luminarias.jpg" imageAlt={heroAlt} type="article">
   <section class="wrap head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/plan-your-visit/">Plan a visit</a></nav>
     <p class="eyebrow">Christmas Eve in Old Mesilla</p>
     <h1>The best night of the year on Mesilla Plaza</h1>
     <p class="lede">Forget the drive-by light displays. On Christmas Eve, Mesilla lines its streets with thousands of little paper-bag lanterns, and the whole town walks to the plaza to sing.</p>
     <p class="article__meta">By Charlie Barks · Updated November 29, 2026</p>
-    <Image src={hero} alt="The gazebo on Mesilla Plaza with the Basilica of San Albino behind" widths={[480, 760, 1011]} sizes="(max-width: 900px) 100vw, 860px" loading="eager" class="hero" />
+    <figure class="hero-fig">
+      <Image src={hero} alt={heroAlt} widths={[480, 760, 1080]} sizes="(max-width: 900px) 100vw, 860px" loading="eager" class="hero" />
+      <figcaption>Photo: Town of Mesilla</figcaption>
+    </figure>
   </section>
 
   <div class="wrap">
@@ -117,7 +122,9 @@ const jsonLd = [
   .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
   .head .lede { margin-top: 20px; }
   .article__meta { margin-top: 16px; font-size: 0.875rem; color: var(--dm-muted); }
-  .hero { margin-top: 28px; width: 100%; height: auto; border-radius: var(--dm-radius); border-bottom-right-radius: 120px; }
+  .hero-fig { margin-top: 28px; }
+  .hero { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; border-radius: var(--dm-radius); border-bottom-right-radius: 120px; }
+  .hero-fig figcaption { margin-top: 8px; font-size: 0.875rem; color: var(--dm-muted); }
   .body { padding-bottom: var(--dm-section); font-size: 1.125rem; }
   .facts { padding: 20px 24px; border-radius: var(--dm-radius); background: var(--dm-adobe); border-left: 6px solid var(--dm-chile); }
   .facts p + p { margin-top: 6px; }
