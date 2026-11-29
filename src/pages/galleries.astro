@@ -1,0 +1,51 @@
+---
+// Mesilla galleries come from the Las Cruces Art Trail (src/data/galleries.json, synced from the
+// Art Trail's Notion Art Venues). Each links to its Art Trail page, so there's one page per gallery.
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { SITE, galleries, utm } from '../lib/site.js';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Art galleries in Old Mesilla',
+  itemListElement: galleries.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: g.url, name: g.name })),
+}];
+---
+<Layout title="Art Galleries in Old Mesilla" description="The art galleries, co-ops and potters' studios around Mesilla Plaza, with hours, shows and artists on the Las Cruces Art Trail." jsonLd={jsonLd}>
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">Galleries</p>
+    <h1>Mesilla is an art town</h1>
+    <p class="lede">Co-ops run by the artists themselves, a potters' studio and galleries a few steps off the plaza. What's on the walls, who's showing and when they're open all live on the Las Cruces Art Trail.</p>
+  </section>
+  <div class="wrap list">
+    <ul class="galleries">
+      {galleries.map((g) => (
+        <li>
+          <a href={utm(g.url, 'galleries')}>
+            <span class="galleries__name">{g.name}</span>
+            <span class="galleries__meta">{g.type}{g.address && ` · ${g.address.replace(/,\s*Mesilla.*$/, '')}`}</span>
+            <span class="galleries__go">See it on the Art Trail</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn" data-tone="ink" href={utm(SITE.artTrailUrl, 'galleries-all')}>Explore the whole Las Cruces Art Trail</a>
+  </div>
+  <Signup from="galleries" />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 40px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .head .lede { margin-top: 20px; }
+  .list { padding-bottom: var(--dm-section); }
+  .galleries { border-top: 2px solid var(--dm-ink); margin-bottom: 32px; }
+  .galleries li { border-bottom: 1px solid var(--dm-adobe-line); }
+  .galleries a { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding: 20px 0; color: var(--dm-ink); text-decoration: none; }
+  .galleries a:hover .galleries__name { color: var(--dm-blue); text-decoration: underline; }
+  .galleries__name { font-family: var(--dm-display); font-size: 1.5rem; }
+  .galleries__meta { grid-column: 1; color: var(--dm-muted); font-size: 0.9375rem; font-weight: 600; }
+  .galleries__go { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 700; color: var(--dm-blue); }
+  @media (max-width: 560px) { .galleries a { grid-template-columns: 1fr; } .galleries__go { grid-column: 1; grid-row: auto; margin-top: 6px; } }
+</style>

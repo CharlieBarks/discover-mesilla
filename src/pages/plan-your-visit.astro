@@ -1,0 +1,43 @@
+---
+// Practical visitor info. Charlie: check every line against what you know on the ground.
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { SITE, utm } from '../lib/site.js';
+---
+<Layout title="Plan a Visit to Old Mesilla" description="Getting to Old Mesilla from Las Cruces, where to park, how long to stay and the best times to visit Mesilla Plaza.">
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">Plan a visit</p>
+    <h1>How to do Mesilla right</h1>
+    <p class="lede">Short version: come hungry, wear walking shoes, give it more time than you think.</p>
+  </section>
+  <div class="wrap">
+    <div class="prose body">
+      <h2>Getting there</h2>
+      <p>Old Mesilla is its own small town, tucked against the southwest side of Las Cruces. From downtown Las Cruces or I-10, follow Avenida de Mesilla south and the plaza is a block or two off the avenue. Most people drive in; it's a few minutes from almost anywhere in town.</p>
+      <h2>Parking</h2>
+      <p>Park once on the streets around the plaza and walk everywhere else. Weekdays are easy. On busy weekends and holidays, give yourself a few extra minutes to find a spot.</p>
+      <h2>How long to stay</h2>
+      <p>Two hours covers the plaza, the basilica and one good shop or two. Make it a whole afternoon if you want a long lunch on a patio, the galleries and a drink after.</p>
+      <h2>When to go</h2>
+      <ul>
+        <li><strong>Mornings</strong> are the coolest in summer and the quietest any time of year.</li>
+        <li><strong>Weekends</strong> are when the plaza is liveliest, with markets, music and dancers some days.</li>
+        <li><strong>Christmas Eve</strong> is the big one: the plaza is lit with luminarias. Our guide lands in the newsletter in mid-December.</li>
+      </ul>
+      <p>For what's on the day you visit, check the <a href={utm(SITE.eventsUrl, 'plan')}>Live Love Las Cruces events calendar</a>.</p>
+      <h2>Where to start</h2>
+      <p>Begin at the gazebo, then use our lists: <a href="/eat/">where to eat</a>, <a href="/shop/">where to shop</a>, <a href="/see/">what to see</a> and <a href="/stay/">where to stay</a>.</p>
+    </div>
+  </div>
+  <Signup from="plan" />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 24px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .head .lede { margin-top: 20px; }
+  .body { padding-bottom: var(--dm-section); font-size: 1.125rem; }
+</style>

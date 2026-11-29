@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { SITE, SECTIONS, inSection, galleries, musicVenues, utm, subscribeLink } from '../lib/site.js';
+import { articles } from '../lib/articles.js';
+import plaza from '../assets/plaza-gazebo-basilica.jpg';
+import courthouse from '../assets/courthouse-billy-the-kid.jpg';
+import butterfield from '../assets/butterfield-marker.jpg';
+import folklorico from '../assets/folklorico-plaza.jpg';
+
+const count = (key) => inSection(key).length;
+const LEDGER = [
+  ...SECTIONS.map((s) => ({ href: s.path, label: s.title, count: count(s.key) })),
+  { href: '/galleries/', label: 'Galleries', note: 'on the Las Cruces Art Trail', count: galleries.length },
+  { href: '/#music', label: 'Live music spots', note: 'on Las Cruces Live', count: musicVenues.length },
+];
+const billy = articles.find((a) => a.slug.startsWith('billy-the-kid'));
+const walk = articles.find((a) => a.slug.startsWith('a-walk-through-time'));
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl } },
+  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Old Mesilla', description: 'The historic plaza district of Mesilla, New Mexico, next to Las Cruces.', url: SITE.url + '/', geo: { '@type': 'GeoCoordinates', latitude: 32.2738, longitude: -106.7956 } },
+];
+---
+<Layout
+  title={SITE.name}
+  description="Things to do in Old Mesilla, NM, from a local: where to shop, eat and stay around Mesilla Plaza, the galleries, live music and the plaza's Wild West history."
+  jsonLd={jsonLd}
+>
+  <section class="hero wrap">
+    <div class="hero__copy">
+      <p class="eyebrow">The plaza · Since 1848</p>
+      <h1>Park once. Spend the whole afternoon.</h1>
+      <p class="lede">Old Mesilla is the best afternoon in Las Cruces, and most people only see the gift shops. Here's where to actually go: shops, patios, galleries and more than 175 years of stories, all a few minutes' walk from the gazebo.</p>
+      <div class="hero__actions">
+        <a class="btn" data-tone="ink" href="#explore">Start exploring</a>
+        <a class="text-link hero__second" href="/history/">Read the plaza's history</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <Image src={plaza} alt="The gazebo on Mesilla Plaza, marked M 54 with crossed U.S. and Mexican flags, with the twin towers of the Basilica of San Albino behind" widths={[480, 760, 1011]} sizes="(max-width: 960px) 100vw, 560px" loading="eager" fetchpriority="high" class="hero__img" />
+      <figcaption>The gazebo's "54" marks 1854, when the Gadsden Purchase made Mesilla American.</figcaption>
+    </figure>
+  </section>
+
+  <section id="explore" class="tint" aria-labelledby="explore-h">
+    <div class="wrap section explore">
+      <div class="explore__intro">
+        <h2 id="explore-h">What's on the plaza</h2>
+        <p class="muted-strong">Everything here is within a short walk of the gazebo, except the hotels, which are a quick drive up Avenida de Mesilla.</p>
+      </div>
+      <ul class="ledger">
+        {LEDGER.map((row) => (
+          <li><a href={row.href}><span class="ledger__label">{row.label}</span>{row.note && <span class="ledger__note">{row.note}</span>}<span class="ledger__dots" aria-hidden="true"></span><span class="ledger__count"><span class="visually-hidden">: </span>{row.count}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="short-h">
+    <p class="eyebrow">If you only have two hours</p>
+    <h2 id="short-h" class="section-title">The short list</h2>
+    <ol class="shortlist">
+      <li><span class="shortlist__n" aria-hidden="true">1</span><div><h3><a href="/place/mesilla-plaza/">Walk the plaza, then the basilica</a></h3><p>Sit by the gazebo for ten minutes. San Albino's twin towers are right there on the north side.</p></div></li>
+      <li><span class="shortlist__n" aria-hidden="true">2</span><div><h3><a href="/business/thunderbird-de-la-mesilla/">Thunderbird de la Mesilla</a></h3><p>Thirty years of jewelry, pottery and New Mexico books in one room. The plaza's best browse.</p></div></li>
+      <li><span class="shortlist__n" aria-hidden="true">3</span><div><h3><a href={billy ? billy.path : '/history/'}>Stand where Billy the Kid stood trial</a></h3><p>The old courthouse is a gift shop now. Read the sign by the door, then find the plaque on the wall.</p></div></li>
+      <li><span class="shortlist__n" aria-hidden="true">4</span><div><h3><a href="/restaurants/la-posta-de-mesilla/">Dinner at La Posta</a></h3><p>An old stagecoach stop serving New Mexican food since 1939. Order the margarita.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="history" class="on-dark" aria-labelledby="history-h">
+    <div class="wrap section history">
+      <div class="history__text">
+        <p class="eyebrow">The plaza has seen it all</p>
+        <h2 id="history-h">Mexican village, stagecoach stop, Confederate capital, courtroom.</h2>
+        <ul class="timeline">
+          <li><span class="timeline__year">1848</span><span>Families who want to stay Mexican after the war settle the <i>mesilla</i>, the "little tableland," west of the Rio Grande.</span></li>
+          <li><span class="timeline__year">1854</span><span>The Gadsden Purchase makes Mesilla part of the United States. The flag goes up on this plaza.</span></li>
+          <li><span class="timeline__year">1858</span><span>Butterfield Overland Mail stages stop here on the St. Louis to San Francisco run.</span></li>
+          <li><span class="timeline__year">1861</span><span>Mesilla becomes the capital of the Confederate Territory of Arizona.</span></li>
+          <li><span class="timeline__year">1881</span><span>Billy the Kid is tried in the courthouse on the plaza and sentenced to hang. He escapes weeks later in Lincoln.</span></li>
+        </ul>
+        <div class="history__links">
+          {billy && <a class="text-link" href={billy.path}>Billy the Kid in Mesilla</a>}
+          {walk && <a class="text-link" href={walk.path}>A walk through Old Mesilla's history</a>}
+        </div>
+      </div>
+      <div class="history__photos">
+        <Image src={courthouse} alt="The Billy the Kid Gift Shop on Mesilla Plaza, the old courthouse where Billy the Kid was tried in 1881" widths={[480, 760, 1010]} sizes="(max-width: 960px) 100vw, 560px" class="history__img" />
+        <Image src={butterfield} alt="Butterfield Overland Trail marker on Mesilla Plaza: overland mail stage line, St. Louis to San Francisco, 1858 to 1861" widths={[480, 760, 1035]} sizes="(max-width: 960px) 100vw, 560px" class="history__img history__img--wide" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section duo">
+    <div class="duo__art" aria-labelledby="art-h">
+      <p class="eyebrow">Galleries</p>
+      <h2 id="art-h">Mesilla is an art town. Ask any potter on Calle de Santiago.</h2>
+      <ul class="duo__list">
+        {galleries.map((g) => <li><a href={utm(g.url, 'home-galleries')}>{g.name}</a></li>)}
+      </ul>
+      <a class="btn" data-tone="ink" href={utm(SITE.artTrailUrl, 'home-galleries')}>See them on the Las Cruces Art Trail</a>
+    </div>
+    <div id="music" class="duo__music" aria-labelledby="music-h">
+      <Image src={folklorico} alt="A folklórico dancer in a blue flowered dress spreads her skirt on the brick walk of Mesilla Plaza" widths={[400, 592]} sizes="(max-width: 960px) 100vw, 560px" class="duo__img" />
+      <p class="eyebrow">Live music</p>
+      <h2 id="music-h">Patio sets and plaza nights</h2>
+      <p class="muted-strong">Mesilla catches local acts at these spots. Who's playing this week is in Thursday's newsletter.</p>
+      <ul class="duo__list duo__list--inline">
+        {musicVenues.map((v) => <li><a href={utm(v.url, 'home-music')}>{v.name}</a></li>)}
+      </ul>
+      <a class="text-link" href={utm(SITE.liveUrl, 'home-music')}>Meet the musicians on Las Cruces Live</a>
+    </div>
+  </section>
+
+  <section class="wrap seasonal-wrap">
+    <div class="seasonal">
+      <div>
+        <p class="eyebrow">Christmas Eve on the plaza</p>
+        <h2>The night the whole plaza glows</h2>
+        <p class="muted-strong">Our luminarias guide, with parking, timing and where to warm up, lands mid-December. Get it in your inbox.</p>
+      </div>
+      <a class="btn" data-tone="chile" href={subscribeLink('home-luminarias')}>Send me the guide</a>
+    </div>
+  </section>
+
+  <Signup from="home" />
+</Layout>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 48px; }
+  .hero__copy { flex: 1 1 420px; min-width: 0; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.04; }
+  .hero .lede { margin-top: 24px; }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+  .hero__second { color: var(--dm-ink); }
+  .hero__figure { flex: 1 1 460px; min-width: 0; }
+  .hero__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px 20px 120px 20px; }
+  .hero figcaption { font-size: 0.8125rem; color: var(--dm-muted); margin-top: 10px; }
+
+  .muted-strong { color: var(--dm-ink-soft); }
+  .section-title { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 40px; }
+
+  .explore { display: flex; flex-wrap: wrap; gap: 48px; }
+  .explore__intro { flex: 1 1 320px; min-width: 0; }
+  .explore__intro h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+  .explore__intro p { margin-top: 16px; max-width: 28em; }
+  .ledger { flex: 2 1 520px; min-width: 0; border-top: 2px solid var(--dm-ink); font-size: 1.25rem; }
+  .ledger li { border-bottom: 1px solid var(--dm-adobe-line); }
+  .ledger a { display: flex; gap: 12px; align-items: baseline; padding: 16px 0; color: var(--dm-ink); text-decoration: none; }
+  .ledger a:hover .ledger__label { color: var(--dm-blue); text-decoration: underline; }
+  .ledger__label { font-family: var(--dm-display); }
+  .ledger__note { font-size: 0.875rem; color: var(--dm-muted); }
+  .ledger__dots { flex: 1; min-width: 24px; border-bottom: 2px dotted var(--dm-leader); }
+  .ledger__count { font-weight: 700; }
+  @media (max-width: 520px) { .ledger__note { display: none; } }
+
+  .shortlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px; }
+  .shortlist li { display: flex; gap: 20px; }
+  .shortlist__n { font-family: var(--dm-display); font-size: 2.75rem; line-height: 1; color: var(--dm-blue); }
+  .shortlist h3 a { color: var(--dm-ink); }
+  .shortlist p { margin-top: 6px; color: var(--dm-ink-soft); }
+
+  .history { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .history__text { flex: 1 1 380px; min-width: 0; }
+  .history h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 32px; }
+  .timeline { border-top: 1px solid var(--dm-dark-line); }
+  .timeline li { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--dm-dark-line); }
+  .timeline__year { flex: 0 0 72px; font-family: var(--dm-display); font-size: 1.75rem; line-height: 1.1; color: var(--dm-sun); }
+  .history__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; }
+  .history__photos { flex: 1 1 380px; min-width: 0; display: grid; gap: 16px; }
+  .history__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+  .history__img--wide { aspect-ratio: 16 / 9; }
+
+  .duo { display: flex; flex-wrap: wrap; gap: 32px; }
+  .duo__art { flex: 1 1 440px; min-width: 0; background: var(--dm-adobe); border-radius: 20px; padding: clamp(28px, 4vw, 40px); }
+  .duo__music { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .duo h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
+  .duo__img { width: 100%; height: 260px; object-fit: cover; object-position: 50% 40%; border-radius: 20px; margin-bottom: 24px; }
+  .duo__list { margin: 20px 0 28px; padding-left: 20px; font-weight: 600; list-style: disc; }
+  .duo__list a { color: var(--dm-ink); }
+  .duo__list--inline { margin-block: 16px 20px; }
+  .duo__music .muted-strong { margin-top: 12px; }
+
+  .seasonal-wrap { padding-bottom: var(--dm-section); }
+  .seasonal { border: 2px solid var(--dm-ink); border-radius: 20px; padding: clamp(28px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+  .seasonal > div { flex: 1 1 480px; min-width: 0; }
+  .seasonal h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
+  .seasonal p { margin-top: 12px; }
+</style>

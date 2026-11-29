@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { SITE, SPONSOR, utm, subscribeLink } from '../lib/site.js';
+---
+<Layout title="About Discover Mesilla" description="Discover Mesilla is a free local's guide to Old Mesilla, New Mexico, presented by Live Love Las Cruces.">
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">About</p>
+    <h1>A local's guide to the plaza</h1>
+  </section>
+  <div class="wrap">
+    <div class="prose body">
+      <p>Discover Mesilla is a free guide to Old Mesilla, New Mexico: where to shop, eat and stay around the plaza, the galleries and live music nearby, and the history that makes the place what it is.</p>
+      <p>It's written by Charlie Barks, who publishes <a href={subscribeLink('about')}>Live Love Las Cruces</a>, the free newsletter that {SITE.subscribers} subscribers read for events and live music in Las Cruces and Mesilla.</p>
+      <h2>Presented by Live Love Las Cruces</h2>
+      <p><a href={subscribeLink('about-logo')}><img src={SPONSOR.logoOnLight} alt={SPONSOR.name} width="240" height="60" class="logo" /></a></p>
+      <p>Discover Mesilla is part of a small family of local sites: the <a href={utm(SITE.artTrailUrl, 'about')}>Las Cruces Art Trail</a> for galleries and artists, <a href={utm(SITE.liveUrl, 'about')}>Las Cruces Live</a> for musicians and venues, and the <a href={utm(SITE.eventsUrl, 'about')}>events calendar</a>.</p>
+      <h2>Own a business in Mesilla?</h2>
+      <p>Listings are free. If something here is wrong or your business is missing, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> and we'll fix it.</p>
+    </div>
+  </div>
+  <Signup from="about" />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 24px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .body { padding-bottom: var(--dm-section); font-size: 1.125rem; }
+  .logo { width: 240px; height: auto; }
+</style>

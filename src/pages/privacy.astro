@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/site.js';
+---
+<Layout title="Privacy" description="How Discover Mesilla handles your information: no cookies, no ads tracking, and a simple page-view counter.">
+  <section class="wrap head">
+    <h1>Privacy</h1>
+  </section>
+  <div class="wrap">
+    <div class="prose body">
+      <p>Discover Mesilla doesn't use cookies, ad trackers or third-party analytics.</p>
+      <p>We count page views and which outside links get clicked (a business's website, directions, phone) so we can tell businesses how many visitors we send them. That count includes the page address and the site you came from. It never includes your name, email or anything that identifies you.</p>
+      <p>When you sign up for the newsletter, your email goes to Live Love Las Cruces on its newsletter service, Beehiiv, and is used only to send you the newsletter. You can unsubscribe from any issue.</p>
+      <p>Questions? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .head { padding-block: 40px 24px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .body { padding-bottom: var(--dm-section); font-size: 1.125rem; }
+</style>

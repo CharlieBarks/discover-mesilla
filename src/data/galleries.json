@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Agave Artists Gallery",
+    "type": "Co-op",
+    "address": "2250 Calle de San Albino, Mesilla, NM 88046",
+    "url": "https://lascrucesarttrail.com/galleries/agave-artists-gallery/"
+  },
+  {
+    "name": "Galeri Azul",
+    "type": "Shop with Art",
+    "address": "2337 Calle de Guadalupe, Mesilla, NM 88046",
+    "url": "https://lascrucesarttrail.com/galleries/galeri-azul/"
+  },
+  {
+    "name": "Mesilla Valley Fine Arts Gallery",
+    "type": "Co-op",
+    "address": "2470A Calle de Guadalupe, Mesilla, NM 88046",
+    "url": "https://lascrucesarttrail.com/galleries/mesilla-valley-fine-arts-gallery/"
+  },
+  {
+    "name": "The Potteries",
+    "type": "Studio",
+    "address": "2260 Calle de Santiago, Mesilla, NM 88046",
+    "url": "https://lascrucesarttrail.com/galleries/the-potteries/"
+  }
+]

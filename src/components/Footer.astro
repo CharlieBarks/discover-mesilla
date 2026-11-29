@@ -1,0 +1,50 @@
+---
+import { SITE, SPONSOR, utm, subscribeLink } from '../lib/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">Discover Mesilla</p>
+      <p class="site-footer__tag">{SITE.tagline}.</p>
+      <p class="site-footer__label">Presented by</p>
+      <a href={subscribeLink('footer-logo')}><img src={SPONSOR.logoOnDark} alt={SPONSOR.name} width="144" height="36" /></a>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore Mesilla">
+      <p class="site-footer__head">Explore</p>
+      <a href="/shop/">Shops &amp; gifts</a>
+      <a href="/eat/">Restaurants &amp; patios</a>
+      <a href="/stay/">Places to stay</a>
+      <a href="/see/">Landmarks &amp; tours</a>
+      <a href="/galleries/">Galleries</a>
+      <a href="/history/">History</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="More from Live Love Las Cruces">
+      <p class="site-footer__head">More from Live Love Las Cruces</p>
+      <a href={subscribeLink('footer')}>The newsletter</a>
+      <a href={utm(SITE.artTrailUrl, 'footer')}>Las Cruces Art Trail</a>
+      <a href={utm(SITE.liveUrl, 'footer')}>Las Cruces Live</a>
+      <a href={utm(SITE.eventsUrl, 'footer')}>Events calendar</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="About this site">
+      <p class="site-footer__head">Discover Mesilla</p>
+      <a href="/about/">About</a>
+      <a href="/plan-your-visit/">Plan a visit</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+  <p class="wrap site-footer__small">© {year} Live Love Las Cruces. Photos by Charlie Barks unless noted.</p>
+</footer>
+
+<style>
+  .site-footer { font-size: 0.9375rem; }
+  .site-footer__grid { display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between; padding-block: 56px 32px; }
+  .site-footer__brand { flex: 1 1 260px; }
+  .site-footer__name { font-family: var(--dm-display); font-size: 1.625rem; }
+  .site-footer__tag { color: var(--dm-on-dark-muted); margin: 8px 0 20px; }
+  .site-footer__label { font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dm-on-dark-muted); margin-bottom: 8px; }
+  .site-footer__brand img { height: 36px; width: auto; }
+  .site-footer__col { flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; }
+  .site-footer__head { font-weight: 700; margin-bottom: 4px; }
+  .site-footer__small { font-size: 0.8125rem; color: var(--dm-on-dark-muted); padding-bottom: 32px; }
+</style>

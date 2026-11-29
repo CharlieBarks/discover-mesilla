@@ -1,0 +1,53 @@
+---
+import { SPONSOR, subscribeLink } from '../lib/site.js';
+const here = Astro.url.pathname;
+const NAV = [
+  { href: '/shop/', label: 'Shop' },
+  { href: '/eat/', label: 'Eat & drink' },
+  { href: '/stay/', label: 'Stay' },
+  { href: '/galleries/', label: 'Galleries' },
+  { href: '/history/', label: 'History' },
+  { href: '/plan-your-visit/', label: 'Plan a visit' },
+];
+---
+<div class="sponsor-bar on-dark">
+  <div class="wrap sponsor-bar__inner">
+    <span class="sponsor-bar__note">A free guide to Old Mesilla, New Mexico</span>
+    <a class="sponsor-bar__link" href={subscribeLink('sponsor-bar')}>Presented by <img src={SPONSOR.logoOnDark} alt={SPONSOR.name} width="88" height="22" /></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Discover Mesilla home">
+      <span class="brand__kicker">Old Mesilla · N.M.</span>
+      <span class="brand__name">Discover Mesilla</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="btn site-header__cta" data-tone="blue" href={subscribeLink('header')}>Get the weekly guide</a>
+  </div>
+</header>
+
+<style>
+  .sponsor-bar { font-size: 0.8125rem; }
+  .sponsor-bar__inner { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding-block: 8px; }
+  .sponsor-bar__note { letter-spacing: 0.06em; }
+  .sponsor-bar__link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .sponsor-bar__link img { height: 22px; width: auto; }
+  .site-header { border-bottom: 3px double var(--dm-ink); }
+  .site-header__inner { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; color: var(--dm-ink); }
+  .brand__kicker { font-size: 0.6875rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dm-chile); font-weight: 700; }
+  .brand__name { font-family: var(--dm-display); font-size: 1.875rem; margin-top: 4px; }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; }
+  .site-nav a { color: var(--dm-ink); text-decoration: none; padding-block: 8px; border-bottom: 2px solid transparent; }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { border-bottom-color: var(--dm-chile); color: var(--dm-ink); }
+  .site-header__cta { font-size: 0.9375rem; }
+  @media (max-width: 720px) {
+    .site-header__cta { display: none; }
+    .site-nav { gap: 0 18px; }
+  }
+</style>

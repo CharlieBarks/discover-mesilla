@@ -1,0 +1,6 @@
+# Keep the Cloudflare preview address out of Google until cutover (and after).
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

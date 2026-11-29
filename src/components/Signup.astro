@@ -1,0 +1,39 @@
+---
+// The Live Love Las Cruces signup band. The form sends the email to the newsletter's own
+// subscribe page (Beehiiv), tagged with where on Discover Mesilla it came from.
+import { SITE } from '../lib/site.js';
+const { from = 'signup', heading = "Know what's on in Mesilla before you go." } = Astro.props;
+const id = `email-${from}`;
+---
+<section id="signup" class="signup on-blue" aria-labelledby={`${id}-h`}>
+  <div class="wrap signup__inner">
+    <div class="signup__copy">
+      <h2 id={`${id}-h`}>{heading}</h2>
+      <p>Live Love Las Cruces lands in {SITE.subscribers} inboxes three times a week: events on Tuesday and Friday, live music on Thursday. Free, and written by a local.</p>
+    </div>
+    <form class="signup__form" action={SITE.subscribeUrl} method="get">
+      <label for={id}>Email address</label>
+      <div class="signup__row">
+        <input id={id} name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        <input type="hidden" name="utm_source" value="discovermesilla" />
+        <input type="hidden" name="utm_medium" value="referral" />
+        <input type="hidden" name="utm_campaign" value="guide" />
+        <input type="hidden" name="utm_content" value={from} />
+        <button class="btn" data-tone="ink" type="submit">Subscribe free</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .signup__inner { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; padding-block: 72px; }
+  .signup__copy { flex: 1 1 440px; min-width: 0; }
+  .signup h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .signup p { margin-top: 16px; font-size: 1.125rem; max-width: 30em; }
+  .signup__form { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .signup label { font-weight: 700; }
+  .signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .signup input[type='email'] { flex: 1 1 220px; min-height: 48px; font: inherit; padding: 12px 18px; border-radius: 999px; border: 2px solid var(--dm-plaster); background: var(--dm-plaster); color: var(--dm-ink); }
+  .signup .btn { border-color: var(--dm-plaster); }
+  .signup :focus-visible { outline-color: var(--dm-sun); }
+</style>
