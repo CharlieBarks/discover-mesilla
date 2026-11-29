@@ -8,15 +8,12 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Until cutover the site runs only at discover-mesilla.<account>.workers.dev (kept out of Google
-  // by public/_headers) and the old WordPress site stays live on discovermesilla.com.
+  // Live on discovermesilla.com and www since Nov 29, 2026 (domain in the Live Love Las Cruces
+  // Cloudflare account). The workers.dev address still works and is kept out of Google by public/_headers.
   "workers_dev": true,
-  "previews": {}
-  // CUTOVER (see README "Going live"): once discovermesilla.com is in the Live Love Las Cruces
-  // Cloudflare account, replace the line above with:
-  //   "previews": {},
-  //   "routes": [
-  //     { "pattern": "discovermesilla.com", "custom_domain": true },
-  //     { "pattern": "www.discovermesilla.com", "custom_domain": true }
-  //   ]
+  "previews": {},
+  "routes": [
+    { "pattern": "discovermesilla.com", "custom_domain": true },
+    { "pattern": "www.discovermesilla.com", "custom_domain": true }
+  ]
 }
