@@ -35,7 +35,7 @@ Owners use https://discovermesilla.com/add-your-business/ (or "Claim or update t
 
 To approve:
 
-- **Add my business:** check the row (fix the Category, pick an Area, add Latitude/Longitude so the map link works, tidy the description, keep it the owner's words), set Photo Rights to *Owner provided* only if Photo Permission is ticked, then set **Site Status = Approved**.
+- **Add my business:** check the row (fix the Category, pick an Area, add Latitude/Longitude so it shows on the map: right-click the spot in Google Maps and click the numbers to copy them, tidy the description, keep it the owner's words), set Photo Rights to *Owner provided* only if Photo Permission is ticked, then set **Site Status = Approved**.
 - **Claim or update my listing:** **Claims Listing** says which listing (its Slug). Copy the changes and the Owner Name / Owner Email onto that listing, then set the submission row to **Hidden**.
 - Then **publish**: Cloudflare > Workers & Pages > discover-mesilla > Deployments > the top build's ••• > Retry build (or ask Claude). The site updates in about a minute.
 
