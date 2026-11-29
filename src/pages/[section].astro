@@ -12,7 +12,12 @@ const { section } = Astro.props;
 const list = inSection(section.key);
 const AREA_ORDER = ['Mesilla Plaza', 'Old Mesilla', 'Avenida de Mesilla', 'Las Cruces', ''];
 const AREA_LABEL = { 'Mesilla Plaza': 'On the plaza', 'Old Mesilla': 'In Old Mesilla', 'Avenida de Mesilla': 'On Avenida de Mesilla', 'Las Cruces': 'In Las Cruces', '': 'Nearby' };
-const groups = AREA_ORDER.map((area) => ({ area, label: AREA_LABEL[area], items: list.filter((p) => (p.area || '') === area) })).filter((g) => g.items.length);
+// RV parks get their own group at the end of Stay, whatever their area.
+const isRV = (p) => p.category === 'RV Park';
+const groups = [
+  ...AREA_ORDER.map((area) => ({ id: area || 'other', label: AREA_LABEL[area], items: list.filter((p) => !isRV(p) && (p.area || '') === area) })),
+  { id: 'rv', label: 'RV parks & RV parking', items: list.filter(isRV) },
+].filter((g) => g.items.length);
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'ItemList', name: section.h1,
   itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${p.path}`, name: p.name })),
@@ -27,8 +32,8 @@ const jsonLd = [{
   </section>
   <div class="wrap section-list">
     {groups.map((g) => (
-      <section aria-labelledby={`g-${g.area || 'other'}`}>
-        <h2 id={`g-${g.area || 'other'}`} class="group__h">{g.label}</h2>
+      <section aria-labelledby={`g-${g.id.replace(/\s+/g, '-').toLowerCase()}`}>
+        <h2 id={`g-${g.id.replace(/\s+/g, '-').toLowerCase()}`} class="group__h">{g.label}</h2>
         <ul class="group__list">{g.items.map((p) => <PlaceRow place={p} />)}</ul>
       </section>
     ))}

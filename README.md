@@ -14,7 +14,7 @@ Every change pushed to `main` is rebuilt and published by Cloudflare automatical
 **Listings live in Notion:** *Discover Mesilla* page > **Places** database.
 
 - **Site Status:** only Approved shows on the site.
-- **Category:** decides the section (Shop, Eat & drink, Stay, See) and the address prefix for new listings.
+- **Category:** decides the section (Shop, Eat & drink, Stay, See) and the address prefix for new listings. RV Park shows under Stay in its own "RV parks & RV parking" group.
 - **Area:** Mesilla Plaza, Old Mesilla, Avenida de Mesilla or Las Cruces. Section pages group by it.
 - **Listing Tier:** Featured listings sort first and get a "Featured" label.
 - **Description:** blank lines start new paragraphs.
