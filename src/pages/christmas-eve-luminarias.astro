@@ -29,7 +29,7 @@ const jsonLd = [
     description,
     author: { '@type': 'Person', name: 'Charlie Barks' },
     mainEntityOfPage: `${SITE.url}/christmas-eve-luminarias/`,
-    image: `${SITE.url}/img/mesilla-christmas-luminarias.jpg`,
+    image: `${SITE.url}/img/mesilla-christmas-luminarias-share.jpg`,
     dateModified: '2026-11-29',
   },
   {
@@ -43,7 +43,7 @@ const jsonLd = [
   },
 ];
 ---
-<Layout title={title} description={description} jsonLd={jsonLd} image="/img/mesilla-christmas-luminarias.jpg" imageAlt={heroAlt} type="article">
+<Layout title={title} description={description} jsonLd={jsonLd} image="/img/mesilla-christmas-luminarias-share.jpg" imageWidth={1200} imageHeight={630} imageAlt={heroAlt} type="article">
   <section class="wrap head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/plan-your-visit/">Plan a visit</a></nav>
     <p class="eyebrow">Christmas Eve in Old Mesilla</p>

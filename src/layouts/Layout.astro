@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import Track from '../components/Track.astro';
 import { SITE } from '../lib/site.js';
 
-const { title, description, jsonLd = [], noindex = false, image = '', imageAlt = '', type = 'website' } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, image = '', imageAlt = '', imageWidth = 0, imageHeight = 0, type = 'website' } = Astro.props;
 function trim(text = '', max = 155) {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
@@ -38,6 +38,8 @@ const ogImage = new URL(image || '/og-default.jpg', SITE.url).href;
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+  {imageWidth > 0 && <meta property="og:image:width" content={String(imageWidth)} />}
+  {imageHeight > 0 && <meta property="og:image:height" content={String(imageHeight)} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={ogImage} />
   <meta name="geo.region" content="US-NM" />
