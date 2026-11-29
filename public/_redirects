@@ -1,0 +1,38 @@
+# Old WordPress addresses -> new pages. Listings and the two history articles kept their exact
+# addresses, so they're not here. Keep this file when the old site is gone: Google and old links
+# still send people to these addresses.
+
+# Galleries now live on the Las Cruces Art Trail (one page per gallery across the sites)
+/business/galeri-azul-inc/  https://lascrucesarttrail.com/galleries/galeri-azul/?utm_source=discovermesilla  301
+/place/mesilla-valley-fine-arts-gallery/  https://lascrucesarttrail.com/galleries/mesilla-valley-fine-arts-gallery/?utm_source=discovermesilla  301
+/arts-and-culture/  /galleries/  301
+
+# Old section pages
+/business/  /shop/  301
+/business/__trashed/  /shop/  301
+/shopping/  /shop/  301
+/restaurants/  /eat/  301
+/food-drink/  /eat/  301
+/lodging/  /stay/  301
+/place/  /see/  301
+/blog/  /history/  301
+/category/*  /history/  301
+/business-showcase/  /  301
+
+# Old forms and pages (add/claim business comes later)
+/suggest-a-business/  /about/  301
+/claim-business/  /about/  301
+/add-business/  /about/  301
+/advertising/  /about/  301
+/contact/  /about/  301
+/about-us/  /about/  301
+/live-love-las-cruces-your-go-to-guide-for-mesilla-las-cruces-events-live-music-real-community-connections/  /about/  301
+/boost-your-business-visibility-with-a-free-listing-on-discover-mesilla/  /about/  301
+/newsletter-signup/  https://livelovelascruces.com/subscribe?utm_source=discovermesilla  301
+/newsletter_success/  /  301
+/disclaimer/  /privacy/  301
+/terms-conditions/  /privacy/  301
+/wpautoterms/*  /privacy/  301
+/sitemap/  /sitemap-index.xml  301
+/feed/  /  301
+/comments/feed/  /  301

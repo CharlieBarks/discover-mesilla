@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import { articles } from '../lib/articles.js';
+import plaza from '../assets/plaza-gazebo-basilica.jpg';
+---
+<Layout title="History of Old Mesilla" description="Old Mesilla's history in one place: founded in 1848, made American in 1854, a Butterfield stage stop, a Confederate capital and the town where Billy the Kid stood trial.">
+  <section class="wrap head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">History</p>
+    <h1>The plaza has seen it all</h1>
+    <p class="lede">Mexican village, American border town, stagecoach stop, Confederate capital, courtroom. Here's Old Mesilla's story, told by someone who walks this plaza every week.</p>
+  </section>
+  <div class="wrap body">
+    <ul class="stories">
+      {articles.map((a) => (
+        <li>
+          <a href={a.path}>
+            <span class="stories__title">{a.title}</span>
+            <span class="stories__desc">{a.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <figure>
+      <Image src={plaza} alt="The gazebo on Mesilla Plaza marked M 54, for 1854, with the Basilica of San Albino behind" widths={[480, 760, 1011]} sizes="(max-width: 900px) 100vw, 520px" class="fig" />
+      <figcaption>The "54" on the gazebo marks the year Mesilla became American.</figcaption>
+    </figure>
+  </div>
+  <Signup from="history" />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .head { padding-block: 24px 40px; }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .head .lede { margin-top: 20px; }
+  .body { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-bottom: var(--dm-section); }
+  .stories { flex: 1 1 480px; min-width: 0; border-top: 2px solid var(--dm-ink); }
+  .stories li { border-bottom: 1px solid var(--dm-adobe-line); }
+  .stories a { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; color: var(--dm-ink); text-decoration: none; }
+  .stories a:hover .stories__title { color: var(--dm-blue); text-decoration: underline; }
+  .stories__title { font-family: var(--dm-display); font-size: 1.625rem; line-height: 1.2; }
+  .stories__desc { color: var(--dm-ink-soft); }
+  figure { flex: 1 1 360px; min-width: 0; }
+  .fig { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+  figcaption { font-size: 0.8125rem; color: var(--dm-muted); margin-top: 10px; }
+</style>

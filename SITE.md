@@ -1,0 +1,72 @@
+# Discover Mesilla
+
+Site-specific rules. The shared rules are in [AGENTS.md](AGENTS.md). Read the `README.md` too: it's the operations manual (Notion, keys, going live).
+
+## What it is
+
+A local's visitor guide to Old Mesilla and the plaza: where to shop, eat and stay, what to see, the galleries and live music nearby, and the plaza's history. Rebuilt from the old WordPress site (Nov 2026). The discovery brief is in [discovery/brief.md](discovery/brief.md).
+
+**Primary goal: Live Love Las Cruces newsletter signups.** Secondary: send visitors to the Las Cruces Art Trail and Las Cruces Live. Live Love Las Cruces is the presenting sponsor (logo in the top bar and footer).
+
+- Live: https://discovermesilla.com (still the old WordPress site until cutover; see README "Going live")
+- New site before cutover: the `discover-mesilla` Worker's workers.dev address (kept out of Google by `public/_headers`)
+- No preview site, edit links, claim flow or Review queue yet. Add/claim business is planned for later (Charlie, Nov 29, 2026).
+
+## Data
+
+| Data | Source | Edit by hand? |
+|---|---|---|
+| `src/data/places.json` | Notion **Discover Mesilla > Places**, via `scripts/sync.mjs` | **No**, generated each build when `NOTION_TOKEN` is set |
+| `src/data/galleries.json` | Notion **Art Showcase > Art Venues** (the Art Trail's), City = Mesilla or Area = Mesilla Plaza, Approved | **No**, generated each build |
+| `src/data/music.json` | https://lascruceslive.com/directory.json | **No**, generated each build |
+| History articles | `src/content/articles/*.md` (file name = page address) | Yes. Never rename a published one |
+| Section copy (Shop, Eat, Stay, See) | `SECTIONS` in `src/lib/site.js` | Yes |
+| Homepage live-music list | `MESILLA_MUSIC` in `src/lib/site.js` (Las Cruces Live venue keys) | Yes |
+| Sponsor | `SPONSOR` in `src/lib/site.js` | Yes |
+| Old-site redirects | `public/_redirects` | Yes, carefully |
+
+- **Listings keep their old WordPress addresses** (`/business/…`, `/restaurants/…`, `/lodging/…`, `/place/…`) from the Notion **Old Path** field, so Google rankings carry over. New listings get the matching prefix by Category (`CATEGORIES` in `scripts/lib/shape.mjs`). Don't change a live listing's Slug or Old Path; if you must, add the old address to `public/_redirects`.
+- **Galleries are never copied into Places.** Each gallery has one page, on the Art Trail; Discover Mesilla links to it. Galeri Azul and Mesilla Valley Fine Arts Gallery had old Discover Mesilla pages; those redirect to their Art Trail pages.
+- **Photos:** only Notion **Photo Rights** = Ours or Owner provided are published. Google Maps photos belong to the people who took them and are never used. A listing without a photo shows a dark name card. `LOCAL_PHOTOS` in `src/lib/site.js` gives two landmarks Charlie's own photos from `public/img/`.
+- **Live music link:** a place whose name matches a Las Cruces Live venue (`normalName` in `scripts/lib/shape.mjs`) gets "Live music here" linking to its Las Cruces Live page. Use the same name in both Notion databases.
+- **Descriptions** marked *Old site text* in Notion were machine-written on the old site. Rewrite them in Charlie's voice and set Description Status to Rewritten. Owner-provided text is never rewritten without asking (brand-voice.md).
+- The sync stops the build if fewer than 15 approved places come back from Notion, so the last good site stays live. Galleries and music are extras: if they fail, the build keeps the saved JSON and logs a warning.
+
+## Brand
+
+Modern with a touch of history: plaster walls, adobe, viga beams, the blue of Mesilla's window trim, a red chile accent. Approved Nov 29, 2026 (homepage design: https://claude.ai/artifact/4UsvR2Mq8Qq4MEysqarSor). Its own look, not the LLLC family look (Charlie).
+
+| Role | Token | Value | ACSS role (proposed) |
+|---|---|---|---|
+| Page background (plaster) | `--dm-plaster` | `#f6f0e6` | `bg-ultra-light` |
+| Tinted sections (adobe) | `--dm-adobe` | `#eadfcd` | `bg-light` |
+| Text, dark sections (viga) | `--dm-ink` | `#2a1e17` | **base** / `bg-dark` |
+| Body copy | `--dm-ink-soft` | `#4a3b30` | `text-dark-muted` |
+| Captions | `--dm-muted` | `#5e4e42` | |
+| Mesilla blue (primary, signup) | `--dm-blue` | `#1f4e8c` | **primary** |
+| Red chile (eyebrows, seasonal) | `--dm-chile` | `#a8361e` | **secondary** |
+| Sun gold (on dark only) | `--dm-sun` | `#e2a14a` | **accent** |
+
+Fonts: **Young Serif** (display, wood-type feel) and **Atkinson Hyperlegible Next** (text, built for readability), self-hosted via `@fontsource`. Tokens are prefixed `--dm-` so they never collide with ACSS names.
+
+Signature details: the double rule under the header, the dotted-leader "ledger" lists (instead of card grids), the year timeline, 20px radius, the hero photo's 120px bottom-right corner.
+
+## Design status
+
+- Homepage: approved Nov 29, 2026 and built.
+- Section pages, listing pages, articles, galleries, history, plan-a-visit, about: built in the same system without separate design approval (needed to keep the old addresses live). Charlie to review.
+- ACSS: not yet. Same checklist as Las Cruces Live (agent-docs/acss-workflow.md) when it's time.
+
+## Feature answers (AGENTS.md "Before a feature is done")
+
+1. **When does the live site show a Notion change?** On the next build. Cloudflare builds on every push to `main`. For Notion edits, use the Cloudflare deploy hook (README "Keys and tokens") or push any change. No scheduled rebuild yet.
+2. **Late schedules:** none yet. If listings start changing often, add a daily Worker cron that calls the deploy hook, like Las Cruces Live's intake Worker.
+3. **Failures:** a failed Notion sync fails the build, and Cloudflare keeps the last good version. Not yet in the daily health check: add it.
+4. **Other sites:** reads the Art Trail's Art Venues (Notion) and Las Cruces Live's `/directory.json`. Neither site reads anything from here.
+5. **Keys:** see README.
+
+## Site-specific rules
+
+- History must be accurate. Check dates and claims against a reliable source before publishing. The old WordPress articles had errors (fixed Nov 29, 2026): the 1848 treaty did not make Mesilla American (the Gadsden Purchase did, 1853–54), La Posta was never "the Billy the Kid Jail", and the Blazer's Mill fight was April 4, 1878, not April 1.
+- Never claim hours, prices or event times we haven't confirmed. Send "what's on" to the events calendar and the newsletter.
+- Every link to another LLLC site uses `utm()` or `subscribeLink()`; every link to a business uses `out()`.

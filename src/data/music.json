@@ -1,0 +1,45 @@
+{
+  "updated": "2026-11-29",
+  "venues": [
+    {
+      "name": "Hacienda de Mesilla",
+      "key": "hacienda-de-mesilla",
+      "url": "https://lascruceslive.com/venues/hacienda-de-mesilla/"
+    },
+    {
+      "name": "La Posta de Mesilla",
+      "key": "la-posta-de-mesilla",
+      "url": "https://lascruceslive.com/venues/la-posta-de-mesilla/"
+    },
+    {
+      "name": "Madelyn’s Mesilla",
+      "key": "madelyns-mesilla",
+      "url": "https://lascruceslive.com/venues/madelyns-mesilla/"
+    },
+    {
+      "name": "NM Vintage Wines",
+      "key": "nm-vintage-wines",
+      "url": "https://lascruceslive.com/venues/nm-vintage-wines/"
+    },
+    {
+      "name": "Palacio Bar",
+      "key": "palacio-bar",
+      "url": "https://lascruceslive.com/venues/palacio-bar/"
+    },
+    {
+      "name": "Salud de Mesilla",
+      "key": "salud-de-mesilla",
+      "url": "https://lascruceslive.com/venues/salud-de-mesilla/"
+    },
+    {
+      "name": "The Bean at Josefina’s",
+      "key": "the-bean-at-josefinas",
+      "url": "https://lascruceslive.com/venues/the-bean-at-josefinas/"
+    },
+    {
+      "name": "D.H. Lescombes Winery & Bistro",
+      "key": "d-h-lescombes-winery-bistro",
+      "url": "https://lascruceslive.com/venues/d-h-lescombes-winery-and-bistro/"
+    }
+  ]
+}

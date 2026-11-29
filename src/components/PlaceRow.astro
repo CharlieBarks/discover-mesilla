@@ -1,0 +1,35 @@
+---
+// One listing in a section list: a ledger row, with a photo when the place has an approved one.
+const { place } = Astro.props;
+const first = place.description.split(/\n+/)[0];
+const blurb = first.length > 170 ? first.slice(0, first.lastIndexOf(' ', 165)) + '…' : first;
+---
+<li class="place-row" data-featured={place.featured ? 'true' : undefined}>
+  <a class="place-row__link" href={place.path}>
+    {place.photo
+      ? <img class="place-row__photo" src={place.photo} alt="" width="160" height="120" loading="lazy" decoding="async" />
+      : <span class="place-row__initial" aria-hidden="true">{place.name.replace(/^(The|La|Los|El)\s+/i, '').charAt(0)}</span>}
+    <span class="place-row__text">
+      <span class="place-row__name">{place.name}</span>
+      <span class="place-row__meta">{place.featured && <span class="place-row__badge">Featured</span>}{place.area}{place.music && ' · Live music'}</span>
+      {blurb && <span class="place-row__blurb">{blurb}</span>}
+    </span>
+  </a>
+</li>
+
+<style>
+  .place-row { border-bottom: 1px solid var(--dm-adobe-line); }
+  .place-row__link { display: flex; gap: 20px; align-items: center; padding: 18px 0; color: var(--dm-ink); text-decoration: none; }
+  .place-row__link:hover .place-row__name { color: var(--dm-blue); text-decoration: underline; }
+  .place-row__photo, .place-row__initial { flex: 0 0 auto; width: 120px; height: 90px; border-radius: 14px; object-fit: cover; }
+  .place-row__initial { display: grid; place-items: center; background: var(--dm-adobe); font-family: var(--dm-display); font-size: 2.5rem; color: var(--dm-chile); }
+  .place-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .place-row__name { font-family: var(--dm-display); font-size: 1.375rem; line-height: 1.2; }
+  .place-row__meta { font-size: 0.875rem; color: var(--dm-muted); font-weight: 600; }
+  .place-row__badge { background: var(--dm-ink); color: var(--dm-plaster); border-radius: 999px; padding: 1px 8px; margin-right: 8px; font-size: 0.75rem; letter-spacing: 0.04em; }
+  .place-row__blurb { color: var(--dm-ink-soft); font-size: 0.9375rem; margin-top: 4px; }
+  @media (max-width: 520px) {
+    .place-row__photo, .place-row__initial { width: 76px; height: 76px; }
+    .place-row__blurb { display: none; }
+  }
+</style>

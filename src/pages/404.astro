@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Page not found" description="That page isn't here." noindex>
+  <section class="wrap head">
+    <p class="eyebrow">404</p>
+    <h1>That page wandered off the plaza.</h1>
+    <p class="lede">It may have moved when we rebuilt the site. Try one of these:</p>
+    <ul class="links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/eat/">Where to eat</a></li>
+      <li><a href="/shop/">Where to shop</a></li>
+      <li><a href="/stay/">Where to stay</a></li>
+      <li><a href="/history/">History</a></li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .head { padding-block: 64px var(--dm-section); }
+  .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .head .lede { margin-top: 20px; }
+  .links { margin-top: 24px; padding-left: 1.2em; list-style: disc; font-weight: 700; display: grid; gap: 8px; }
+</style>

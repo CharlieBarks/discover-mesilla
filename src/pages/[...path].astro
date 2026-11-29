@@ -1,0 +1,199 @@
+---
+// Listing pages and articles. Both keep the addresses they had on the old WordPress site:
+// listings at /business/, /restaurants/, /lodging/ or /place/ + slug (Notion "Old Path"),
+// articles at /<file-name>/ (src/content/articles/).
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import PlaceRow from '../components/PlaceRow.astro';
+import { SITE, places, inSection, sectionFor, out, utm, prettyPhone, telLink, mapsLink, postalAddress, SCHEMA_TYPE } from '../lib/site.js';
+import { articles } from '../lib/articles.js';
+
+const PHOTOS = import.meta.glob('../assets/*.jpg', { eager: true });
+const asset = (key) => PHOTOS[`../assets/${key}.jpg`]?.default;
+
+export function getStaticPaths() {
+  return [
+    ...places.map((place) => ({ params: { path: place.path.replace(/^\/|\/$/g, '') }, props: { place } })),
+    ...articles.map((article) => ({ params: { path: article.slug }, props: { article } })),
+  ];
+}
+
+const { place, article } = Astro.props;
+
+let page;
+if (place) {
+  const section = sectionFor(place.category);
+  const paragraphs = place.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const nearby = inSection(section.key).filter((p) => p.slug !== place.slug).sort((a, b) => (b.area === place.area) - (a.area === place.area)).slice(0, 3);
+  const sameAs = [place.website, place.facebook, place.instagram].filter(Boolean);
+  const where = place.area === 'Las Cruces' ? 'Las Cruces, NM' : place.area === 'Avenida de Mesilla' ? 'on Avenida de Mesilla' : 'in Old Mesilla';
+  page = {
+    section, paragraphs, nearby,
+    title: `${place.name}${place.area === 'Las Cruces' ? ', Las Cruces' : ', Mesilla NM'}`,
+    description: `${place.name} ${where}. ${paragraphs[0] || ''}`,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': SCHEMA_TYPE[place.category] || 'LocalBusiness',
+        name: place.name,
+        url: `${SITE.url}${place.path}`,
+        ...(paragraphs[0] ? { description: paragraphs[0] } : {}),
+        ...(place.address ? { address: postalAddress(place.address) } : {}),
+        ...(place.phone ? { telephone: place.phone } : {}),
+        ...(place.photo ? { image: `${SITE.url}${place.photo}` } : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: section.title, item: `${SITE.url}${section.path}` },
+          { '@type': 'ListItem', position: 3, name: place.name, item: `${SITE.url}${place.path}` },
+        ],
+      },
+    ],
+  };
+} else {
+  const others = articles.filter((a) => a.slug !== article.slug);
+  page = {
+    others,
+    hero: asset(article.image),
+    title: article.title,
+    description: article.description,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org', '@type': 'Article',
+        headline: article.title,
+        description: article.description,
+        datePublished: String(article.published).slice(0, 10),
+        dateModified: String(article.updated || article.published).slice(0, 10),
+        author: { '@type': 'Person', name: 'Charlie Barks', url: SITE.publisherUrl },
+        publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+        mainEntityOfPage: `${SITE.url}${article.path}`,
+        ...(article.image ? { image: `${SITE.url}/img/${article.image}.jpg` } : {}),
+      },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'History', item: `${SITE.url}/history/` },
+          { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE.url}${article.path}` },
+        ],
+      },
+    ],
+  };
+}
+const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Layout
+  title={page.title}
+  description={page.description}
+  jsonLd={page.jsonLd}
+  image={place?.photo || (article?.image ? `/img/${article.image}.jpg` : '')}
+  imageAlt={place?.photoAlt || article?.imageAlt || ''}
+  type={article ? 'article' : 'website'}
+>
+  {place && (
+    <article class="listing">
+      <div class="wrap listing__top">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href={page.section.path}>{page.section.title}</a></nav>
+        <div class="listing__head">
+          <div class="listing__intro">
+            <p class="eyebrow">{place.category}{place.area && ` · ${place.area}`}</p>
+            <h1>{place.name}</h1>
+            {place.notice && <p class="listing__notice" role="note">{place.notice}</p>}
+            <div class="listing__body">
+              {page.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+            {place.music && (
+              <p class="listing__music">Live music here. <a class="text-link" href={utm(place.music, place.slug)}>See {place.name} on Las Cruces Live</a></p>
+            )}
+          </div>
+          <aside class="listing__card" aria-label={`${place.name} details`}>
+            {place.photo
+              ? <img class="listing__photo" src={place.photo} alt={place.photoAlt} width="600" height="450" />
+              : <div class="listing__poster" aria-hidden="true"><span>{place.name}</span></div>}
+            <dl class="listing__facts">
+              {place.address && (<><dt>Address</dt><dd>{place.address}<br /><a href={mapsLink(place)} data-track="directions">Get directions</a></dd></>)}
+              {place.phone && (<><dt>Phone</dt><dd><a href={telLink(place.phone)}>{prettyPhone(place.phone)}</a></dd></>)}
+              {place.hours && (<><dt>Hours</dt><dd class="listing__hours">{place.hours}</dd></>)}
+            </dl>
+            <div class="listing__links">
+              {place.website && <a class="btn" data-tone="ink" href={out(place.website, place.slug)} data-track="website" data-label="Website">Website</a>}
+              {place.instagram && <a class="btn" data-tone="line" href={out(place.instagram, place.slug)}>Instagram</a>}
+              {place.facebook && <a class="btn" data-tone="line" href={out(place.facebook, place.slug)}>Facebook</a>}
+            </div>
+            {place.photoCredit && place.photo && <p class="listing__credit">Photo: {place.photoCredit}</p>}
+          </aside>
+        </div>
+      </div>
+      {page.nearby.length > 0 && (
+        <section class="tint" aria-labelledby="nearby-h">
+          <div class="wrap section">
+            <h2 id="nearby-h" class="nearby__h">More {page.section.title.toLowerCase()} nearby</h2>
+            <ul class="nearby">{page.nearby.map((p) => <PlaceRow place={p} />)}</ul>
+            <a class="text-link" href={page.section.path}>All {page.section.title.toLowerCase()}</a>
+          </div>
+        </section>
+      )}
+    </article>
+  )}
+
+  {article && (
+    <article class="article">
+      <header class="wrap article__head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/history/">History</a></nav>
+        <h1>{article.title}</h1>
+        <p class="article__meta">By Charlie Barks · Updated {fmtDate(article.updated || article.published)}</p>
+        {page.hero && <Image src={page.hero} alt={article.imageAlt} widths={[480, 760, 1011]} sizes="(max-width: 900px) 100vw, 860px" loading="eager" class="article__hero" />}
+      </header>
+      <div class="wrap">
+        <div class="prose article__body"><article.Content /></div>
+      </div>
+      {page.others.length > 0 && (
+        <section class="wrap section article__more" aria-labelledby="more-h">
+          <h2 id="more-h">Keep reading</h2>
+          <ul>{page.others.map((a) => <li><a href={a.path}>{a.title}</a></li>)}</ul>
+        </section>
+      )}
+    </article>
+  )}
+
+  <Signup from={place ? `listing-${place.slug}` : `article-${article.slug}`} />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); padding-top: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+
+  .listing__top { padding-bottom: var(--dm-section); }
+  .listing__head { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; margin-top: 24px; }
+  .listing__intro { flex: 1 1 480px; min-width: 0; }
+  .listing h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .listing__notice { margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--dm-chile); color: var(--dm-plaster); font-weight: 700; }
+  .listing__body { margin-top: 24px; max-width: 62ch; color: var(--dm-ink-soft); font-size: 1.125rem; }
+  .listing__body p + p { margin-top: 1em; }
+  .listing__music { margin-top: 24px; font-weight: 600; }
+  .listing__card { flex: 1 1 340px; min-width: 0; max-width: 460px; background: var(--dm-adobe); border-radius: var(--dm-radius); overflow: hidden; }
+  .listing__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .listing__poster { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 24px; background: var(--dm-ink); color: var(--dm-plaster); text-align: center; border-bottom: 6px double var(--dm-sun); }
+  .listing__poster span { font-family: var(--dm-display); font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; }
+  .listing__facts { padding: 24px 24px 0; display: grid; gap: 4px; }
+  .listing__facts dt { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--dm-muted); margin-top: 12px; }
+  .listing__facts dt:first-child { margin-top: 0; }
+  .listing__hours { white-space: pre-line; }
+  .listing__links { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px; }
+  .listing__credit { font-size: 0.8125rem; color: var(--dm-muted); padding: 0 24px 20px; }
+  .nearby__h { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 16px; }
+  .nearby { border-top: 2px solid var(--dm-ink); margin-bottom: 24px; }
+
+  .article__head { max-width: 908px; }
+  .article h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); margin-top: 20px; }
+  .article__meta { color: var(--dm-muted); margin-top: 16px; font-size: 0.9375rem; }
+  .article__hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--dm-radius); margin-top: 32px; }
+  .article__body { margin: 40px auto 0; font-size: 1.125rem; }
+  .article__more { max-width: 908px; }
+  .article__more h2 { font-size: 1.75rem; margin-bottom: 12px; }
+  .article__more ul { padding-left: 1.2em; list-style: disc; }
+</style>

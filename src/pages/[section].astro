@@ -1,0 +1,54 @@
+---
+// Section pages: /shop/, /eat/, /stay/, /see/. Copy for each lives in SECTIONS in src/lib/site.js.
+import Layout from '../layouts/Layout.astro';
+import Signup from '../components/Signup.astro';
+import PlaceRow from '../components/PlaceRow.astro';
+import { SITE, SECTIONS, inSection, utm } from '../lib/site.js';
+
+export function getStaticPaths() {
+  return SECTIONS.map((section) => ({ params: { section: section.key }, props: { section } }));
+}
+const { section } = Astro.props;
+const list = inSection(section.key);
+const AREA_ORDER = ['Mesilla Plaza', 'Old Mesilla', 'Avenida de Mesilla', 'Las Cruces', ''];
+const AREA_LABEL = { 'Mesilla Plaza': 'On the plaza', 'Old Mesilla': 'In Old Mesilla', 'Avenida de Mesilla': 'On Avenida de Mesilla', 'Las Cruces': 'In Las Cruces', '': 'Nearby' };
+const groups = AREA_ORDER.map((area) => ({ area, label: AREA_LABEL[area], items: list.filter((p) => (p.area || '') === area) })).filter((g) => g.items.length);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: section.h1,
+  itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${p.path}`, name: p.name })),
+}];
+---
+<Layout title={section.h1} description={section.meta} jsonLd={jsonLd}>
+  <section class="wrap section-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+    <p class="eyebrow">{section.title}</p>
+    <h1>{section.h1}</h1>
+    <p class="lede">{section.intro}</p>
+  </section>
+  <div class="wrap section-list">
+    {groups.map((g) => (
+      <section aria-labelledby={`g-${g.area || 'other'}`}>
+        <h2 id={`g-${g.area || 'other'}`} class="group__h">{g.label}</h2>
+        <ul class="group__list">{g.items.map((p) => <PlaceRow place={p} />)}</ul>
+      </section>
+    ))}
+    {section.key === 'see' && (
+      <p class="section-note">Galleries are on <a href={utm(SITE.artTrailUrl, 'see')}>the Las Cruces Art Trail</a>, and the plaza's full story is on our <a href="/history/">history page</a>.</p>
+    )}
+    {section.key === 'eat' && (
+      <p class="section-note">Want dinner with a band? See who plays Mesilla on <a href={utm(SITE.liveUrl, 'eat')}>Las Cruces Live</a>.</p>
+    )}
+  </div>
+  <Signup from={`section-${section.key}`} />
+</Layout>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
+  .crumbs a { color: var(--dm-muted); }
+  .section-head { padding-block: 24px 40px; }
+  .section-head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .section-head .lede { margin-top: 20px; }
+  .section-list { padding-bottom: var(--dm-section); display: grid; gap: 48px; }
+  .group__h { font-size: clamp(1.5rem, 3vw, 1.875rem); padding-bottom: 8px; border-bottom: 2px solid var(--dm-ink); }
+  .section-note { color: var(--dm-ink-soft); }
+</style>
