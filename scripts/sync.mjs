@@ -117,9 +117,13 @@ async function syncPlaces() {
     if (!raw.name || !raw.category) continue;
     const place = shapePlace(raw);
     const photos = value(page, 'Photo');
-    if (PHOTO_OK.includes(value(page, 'Photo Rights')) && photos.length) {
+    const rights = value(page, 'Photo Rights');
+    if (PHOTO_OK.includes(rights) && photos.length) {
       place.photo = await keepPhoto(photos[0], `places/${place.slug}`);
     }
+    // Charlie's own photos are covered by the footer ("Photos by Charlie Barks unless noted").
+    // Only owner-provided photos get a credit line on the page.
+    if (rights !== 'Owner provided') place.photoCredit = '';
     places.push(place);
   }
   if (places.length < MIN_PLACES) throw new Error(`Only ${places.length} approved places came back from Notion (expected at least ${MIN_PLACES}). Stopping so the live site keeps its last good version.`);
