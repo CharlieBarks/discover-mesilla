@@ -106,7 +106,7 @@ export const inSection = (key) => {
 export const galleries = galleriesRaw;
 
 // Mesilla venues on Las Cruces Live shown on the homepage, in this order. Hand-edited.
-const MESILLA_MUSIC = ['madelyns-mesilla', 'nm-vintage-wines', 'la-posta-de-mesilla', 'palacio-bar', 'the-bean-at-josefinas', 'hacienda-de-mesilla'];
+const MESILLA_MUSIC = ['madelyns-mesilla', 'nm-vintage-wines-beers-spirits-cigars', 'la-posta-de-mesilla', 'palacio-bar', 'the-bean-at-josefinas', 'hacienda-de-mesilla'];
 // Each spot links to its own Discover Mesilla page when it has one (the music schedule is linked
 // from there); spots without a listing here link straight to Las Cruces Live.
 export const musicVenues = MESILLA_MUSIC.map((key) => musicRaw.venues.find((v) => v.key === key))
