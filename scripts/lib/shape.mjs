@@ -7,6 +7,7 @@ export const CATEGORIES = {
   Restaurant: { prefix: '/restaurants/', section: '/eat/' },
   'Wine & Drinks': { prefix: '/restaurants/', section: '/eat/' },
   Lodging: { prefix: '/lodging/', section: '/stay/' },
+  'RV Park': { prefix: '/lodging/', section: '/stay/' },
   Landmark: { prefix: '/place/', section: '/see/' },
   Museum: { prefix: '/place/', section: '/see/' },
   'Tour & Experience': { prefix: '/place/', section: '/see/' },

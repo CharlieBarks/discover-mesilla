@@ -79,10 +79,10 @@ export const SECTIONS = [
     meta: 'Restaurants in Mesilla, NM: New Mexican food, plaza patios and local favorites near Old Mesilla Plaza.',
   },
   {
-    key: 'stay', path: '/stay/', label: 'Stay', title: 'Places to stay', categories: ['Lodging'],
+    key: 'stay', path: '/stay/', label: 'Stay', title: 'Places to stay', categories: ['Lodging', 'RV Park'],
     h1: 'Where to stay near Old Mesilla',
-    intro: 'Sleep on the plaza or a two-minute drive away. These are the inns and hotels closest to Old Mesilla, plus a few in Las Cruces.',
-    meta: 'Hotels and inns near Old Mesilla, NM: boutique inns in Mesilla and hotels on Avenida de Mesilla and in Las Cruces.',
+    intro: 'Sleep on the plaza or a two-minute drive away. These are the inns, hotels and RV parks closest to Old Mesilla, plus a few in Las Cruces.',
+    meta: 'Hotels, inns and RV parks near Old Mesilla, NM: boutique inns in Mesilla, hotels on Avenida de Mesilla and RV parks minutes from the plaza.',
   },
   {
     key: 'see', path: '/see/', label: 'See', title: 'Landmarks & walking tours', categories: ['Landmark', 'Museum', 'Tour & Experience'],
@@ -138,6 +138,7 @@ export const SCHEMA_TYPE = {
   Restaurant: 'Restaurant',
   'Wine & Drinks': 'BarOrPub',
   Lodging: 'LodgingBusiness',
+  'RV Park': 'RVPark',
   Landmark: 'TouristAttraction',
   Museum: 'Museum',
   'Tour & Experience': 'TouristAttraction',
