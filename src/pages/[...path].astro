@@ -115,7 +115,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
               ? <img class="listing__photo" src={place.photo} alt={place.photoAlt} width="600" height="450" />
               : <div class="listing__poster" aria-hidden="true"><span>{place.name}</span></div>}
             <dl class="listing__facts">
-              {place.address && (<><dt>Address</dt><dd>{place.address}<br /><a href={mapsLink(place)} data-track="directions">Get directions</a>{place.lat != null && <> · <a href={`/map/?place=${encodeURIComponent(place.slug)}`}>See it on the map</a></>}</dd></>)}
+              {place.address && (<><dt>Address</dt><dd>{place.address}<br /><a href={mapsLink(place)} data-track="directions">Get directions</a>{place.lat != null && <><br /><a href={`/map/?place=${encodeURIComponent(place.slug)}`}>See it on the map</a></>}</dd></>)}
               {place.phone && (<><dt>Phone</dt><dd><a href={telLink(place.phone)}>{prettyPhone(place.phone)}</a></dd></>)}
               {place.hours && (<><dt>Hours</dt><dd class="listing__hours">{place.hours}</dd></>)}
             </dl>
