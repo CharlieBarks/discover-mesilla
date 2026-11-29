@@ -176,7 +176,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
   .listing__body { margin-top: 24px; max-width: 62ch; color: var(--dm-ink-soft); font-size: 1.125rem; }
   .listing__body p + p { margin-top: 1em; }
   .listing__music { margin-top: 24px; font-weight: 600; }
-  .listing__claim { margin-top: 20px; font-size: 0.875rem; color: var(--dm-muted); }
+  .listing__claim { padding: 16px 24px 24px; font-size: 0.875rem; color: var(--dm-muted); }
   .listing__claim a { color: inherit; }
   .listing__card { flex: 1 1 340px; min-width: 0; max-width: 460px; background: var(--dm-adobe); border-radius: var(--dm-radius); overflow: hidden; }
   .listing__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -187,6 +187,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
   .listing__facts dt:first-child { margin-top: 0; }
   .listing__hours { white-space: pre-line; }
   .listing__links { display: flex; flex-wrap: wrap; gap: 10px; padding: 24px; }
+  .listing__links:empty { display: none; }
   .listing__credit { font-size: 0.8125rem; color: var(--dm-muted); padding: 0 24px 20px; }
   .nearby__h { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 16px; }
   .nearby { border-top: 2px solid var(--dm-ink); margin-bottom: 24px; }
