@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import Signup from '../components/Signup.astro';
 import PlaceRow from '../components/PlaceRow.astro';
+import ListYourBusiness from '../components/ListYourBusiness.astro';
 import { SITE, SECTIONS, inSection, utm } from '../lib/site.js';
 
 export function getStaticPaths() {
@@ -29,7 +30,7 @@ const jsonLd = [{
     <p class="eyebrow">{section.title}</p>
     <h1>{section.h1}</h1>
     <p class="lede">{section.intro}</p>
-    <p class="map-link"><a href={`/map/?show=${section.key}`}>See them all on the map</a></p>
+    <p class="map-link"><a href={`/map/?show=${section.key}`}>See them all on the map</a><span class="map-link__sep" aria-hidden="true">·</span><a href="/add-your-business/">{section.addLink}</a></p>
   </section>
   <div class="wrap section-list">
     {groups.map((g) => (
@@ -44,12 +45,14 @@ const jsonLd = [{
     {section.key === 'eat' && (
       <p class="section-note">Want dinner with a band? See who plays Mesilla on <a href={utm(SITE.liveUrl, 'eat')}>Las Cruces Live</a>.</p>
     )}
+    <ListYourBusiness heading={section.addHeading} text={section.addText} />
   </div>
   <Signup from={`section-${section.key}`} />
 </Layout>
 
 <style>
-  .map-link { margin-top: 12px; font-weight: 600; }
+  .map-link { margin-top: 12px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .map-link__sep { color: var(--dm-muted); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.875rem; color: var(--dm-muted); margin-bottom: 24px; }
   .crumbs a { color: var(--dm-muted); }
   .section-head { padding-block: 24px 40px; }

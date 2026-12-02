@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Signup from '../components/Signup.astro';
+import ListYourBusiness from '../components/ListYourBusiness.astro';
 import { SITE, SECTIONS, inSection, galleries, musicVenues, utm, subscribeLink } from '../lib/site.js';
 import { articles } from '../lib/articles.js';
 import plaza from '../assets/plaza-gazebo-basilica.jpg';
@@ -114,6 +115,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <div class="wrap lyb-wrap"><ListYourBusiness /></div>
+
   <section class="wrap seasonal-wrap">
     <div class="seasonal">
       <div>
@@ -184,6 +187,7 @@ const jsonLd = [
   .duo__music .muted-strong { margin-top: 12px; }
 
   .seasonal-wrap { padding-bottom: var(--dm-section); }
+  .lyb-wrap { padding-bottom: var(--dm-section); }
   .seasonal { border: 2px solid var(--dm-ink); border-radius: 20px; padding: clamp(28px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
   .seasonal > div { flex: 1 1 480px; min-width: 0; }
   .seasonal h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }

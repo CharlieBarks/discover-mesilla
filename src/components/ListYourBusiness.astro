@@ -1,0 +1,29 @@
+---
+// "List your business" callout. Sends owners to /add-your-business/ (the Tally form).
+// `heading` and `text` change per page; the defaults fit anywhere.
+const {
+  heading = 'Own a business in Mesilla?',
+  text = "Shops, restaurants, B&Bs, Airbnbs and vacation rentals: listings are free. Tell me about your place and I'll get it on the guide, usually within a few days.",
+} = Astro.props;
+---
+<aside class="lyb" aria-label="List your business on Discover Mesilla">
+  <div class="lyb__copy">
+    <p class="lyb__eyebrow">For Mesilla businesses</p>
+    <p class="lyb__h">{heading}</p>
+    <p class="lyb__text">{text}</p>
+  </div>
+  <a class="btn lyb__btn" data-tone="chile" href="/add-your-business/">List your business free</a>
+</aside>
+
+<style>
+  .lyb {
+    display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between;
+    padding: clamp(24px, 4vw, 36px); border-radius: var(--dm-radius);
+    background: var(--dm-adobe); border: 1px solid var(--dm-adobe-line);
+  }
+  .lyb__copy { flex: 1 1 420px; min-width: 0; }
+  .lyb__eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--dm-chile); }
+  .lyb__h { font-family: var(--dm-display); font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.15; margin-top: 6px; color: var(--dm-ink); }
+  .lyb__text { margin-top: 10px; color: var(--dm-ink-soft); max-width: 36em; }
+  .lyb__btn { flex: 0 0 auto; }
+</style>
