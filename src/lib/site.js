@@ -72,24 +72,32 @@ export const SECTIONS = [
     h1: 'Shopping in Old Mesilla',
     intro: "The plaza's shops have been selling to travelers since the stagecoach days. Skip the souvenir aisle you've seen everywhere: this is where the jewelry, pottery and New Mexico books are.",
     meta: 'Where to shop in Old Mesilla, NM: gift shops, jewelry, boutiques and Southwest goods on and around Mesilla Plaza.',
+    addLink: 'Own a shop here? List it free', addHeading: 'Run a shop in Mesilla?',
+    addText: "If you sell something worth the walk, I want it on this page. Listings are free, and I usually get them up within a few days.",
   },
   {
     key: 'eat', path: '/eat/', label: 'Eat & drink', title: 'Restaurants & patios', categories: ['Restaurant', 'Wine & Drinks'],
     h1: 'Where to eat in Mesilla',
     intro: "Green chile, a patio and a margarita: that's the Mesilla afternoon. Here's where to sit down, on the plaza and a few blocks out.",
     meta: 'Restaurants in Mesilla, NM: New Mexican food, plaza patios and local favorites near Old Mesilla Plaza.',
+    addLink: 'Own a restaurant or bar here? List it free', addHeading: 'Own a restaurant, bar or patio in Mesilla?',
+    addText: "Get it in front of the people deciding where to eat tonight. Listings are free, and I usually get them up within a few days.",
   },
   {
     key: 'stay', path: '/stay/', label: 'Stay', title: 'Places to stay', categories: ['Lodging', 'RV Park'],
     h1: 'Where to stay near Old Mesilla',
     intro: 'Sleep on the plaza or a two-minute drive away. These are the inns, hotels and RV parks closest to Old Mesilla, plus a few in Las Cruces.',
     meta: 'Hotels, inns and RV parks near Old Mesilla, NM: boutique inns in Mesilla, hotels on Avenida de Mesilla and RV parks minutes from the plaza.',
+    addLink: 'Host an Airbnb or inn here? List it free', addHeading: 'Host an Airbnb, casita or inn near the plaza?',
+    addText: "Vacation rentals, B&Bs, hotels and RV parks are all welcome, and you don't have to share your exact address. Send one form per rental. Listings are free.",
   },
   {
     key: 'see', path: '/see/', label: 'See', title: 'Landmarks & walking tours', categories: ['Landmark', 'Museum', 'Tour & Experience'],
     h1: 'Things to see in Old Mesilla',
     intro: 'The plaza itself is the main attraction. Start here, then take a walking tour to hear the stories the plaques leave out.',
     meta: 'Things to see in Old Mesilla, NM: Mesilla Plaza, the Billy the Kid marker and walking tours of the historic district.',
+    addLink: 'Run a tour or museum? List it free', addHeading: 'Run a tour, museum or experience in Mesilla?',
+    addText: "Walking tours, ghost tours, museums and classes: if it shows people the real Mesilla, it belongs here. Listings are free.",
   },
 ];
 

@@ -13,7 +13,7 @@ const NAV = [
 ---
 <div class="sponsor-bar on-dark">
   <div class="wrap sponsor-bar__inner">
-    <span class="sponsor-bar__note">A free guide to Old Mesilla, New Mexico</span>
+    <span class="sponsor-bar__note">A free guide to Old Mesilla, New Mexico <span aria-hidden="true">·</span> <a href="/add-your-business/">Own a business here? List it free</a></span>
     <a class="sponsor-bar__link" href={subscribeLink('sponsor-bar')}>Presented by <img src={SPONSOR.logoOnDark} alt={SPONSOR.name} width="88" height="22" /></a>
   </div>
 </div>
@@ -36,6 +36,7 @@ const NAV = [
   .sponsor-bar { font-size: 0.8125rem; }
   .sponsor-bar__inner { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding-block: 8px; }
   .sponsor-bar__note { letter-spacing: 0.06em; }
+  .sponsor-bar__note a { color: inherit; font-weight: 700; }
   .sponsor-bar__link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
   .sponsor-bar__link img { height: 22px; width: auto; }
   .site-header { border-bottom: 3px double var(--dm-ink); }

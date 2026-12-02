@@ -16,7 +16,8 @@ const FORM = 'https://tally.so/embed/6DN55O?alignLeft=1&hideTitle=1&transparentB
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
     <p class="eyebrow">For Mesilla businesses</p>
     <h1>Add or claim your business</h1>
-    <p class="lede">Listings on Discover Mesilla are free. Tell me about your place, or fix what's on your page now, and I'll get it live, usually within a few days.</p>
+    <p class="lede">Listings on Discover Mesilla are free. Shops, restaurants, inns, Airbnbs and vacation rentals are all welcome. Tell me about your place, or fix what's on your page now, and I'll get it live, usually within a few days.</p>
+    <p class="stay-note"><b>Hosting a few rentals?</b> Pick <b>Lodging</b>, paste your Airbnb or booking link as the website, and send the form once for each one. A general area is fine for the address.</p>
     <p class="claim-note" id="claim-note" hidden>You're updating <b id="claim-name"></b>. Pick <b>Claim or update my listing</b> below and tell me what to change.</p>
   </section>
   <div class="wrap">
@@ -58,6 +59,7 @@ const FORM = 'https://tally.so/embed/6DN55O?alignLeft=1&hideTitle=1&transparentB
   .head > * { max-width: 760px; }
   .head h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
   .lede { font-size: 1.1875rem; margin-top: 16px; color: var(--dm-ink-soft); }
+  .stay-note { margin-top: 12px; color: var(--dm-ink-soft); }
   .claim-note { margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--dm-adobe); }
   .form-wrap { max-width: 760px; }
   .form-wrap iframe { display: block; border: 0; }
