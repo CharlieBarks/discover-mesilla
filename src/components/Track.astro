@@ -8,7 +8,7 @@
 //
 // Tag any link or button with data-track="kind" to name it yourself; otherwise the kind is worked
 // out from the link. Visit any page with ?notrack once to stop counting your own visits on that
-// browser (?notrack=off to undo).
+// browser (?notrack=off to undo). Browsers with the admin bar on (?admin=on) aren't counted either.
 ---
 <script is:inline>
   (function () {
@@ -19,6 +19,7 @@
       if (q === 'off') localStorage.removeItem('dm-notrack');
       else if (q !== null) localStorage.setItem('dm-notrack', '1');
       if (localStorage.getItem('dm-notrack')) return;
+      if (localStorage.getItem('dm-admin') === '1') return; // Charlie's admin bar is on (AdminBar.astro)
     } catch (e) { /* storage blocked: count as normal */ }
 
     var END = 'https://lascrucesarttrail.com/api/hit';

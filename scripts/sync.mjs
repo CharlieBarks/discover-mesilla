@@ -130,6 +130,17 @@ async function syncPlaces() {
   }
   if (places.length < MIN_PLACES) throw new Error(`Only ${places.length} approved places came back from Notion (expected at least ${MIN_PLACES}). Stopping so the live site keeps its last good version.`);
   places.sort((a, b) => a.name.localeCompare(b.name));
+  // Two listings with the same web address (two Airbnbs both named "Mesilla Casita") would make
+  // one page overwrite the other. Approving from the review queue gives each its own Slug; this
+  // catches ones approved straight in Notion.
+  const seen = new Set();
+  for (const place of places) {
+    let n = 2;
+    const { path: base, slug } = place;
+    while (seen.has(place.path)) { place.slug = `${slug}-${n}`; place.path = base.replace(/\/[^/]+\/$/, `/${place.slug}/`); n++; }
+    if (place.path !== base) console.warn(`sync: "${place.name}" has the same address as another listing (${base}); using ${place.path}. Give it its own Slug in Notion.`);
+    seen.add(place.path);
+  }
   await save('places.json', places);
   console.log(`sync: ${places.length} places from Notion`);
 }
