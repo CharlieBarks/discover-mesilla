@@ -1,13 +1,27 @@
 {
-  // Cloudflare Worker that serves discovermesilla.com (static files only, no server code).
+  // Cloudflare Worker that serves discovermesilla.com. Static files, plus Charlie's admin pages.
   // Cloudflare runs `npm run build` then `npx wrangler deploy` on every push to main.
   "name": "discover-mesilla",
   "compatibility_date": "2026-10-01",
+  // Answers /admin/* only (review queue, listing editor: workers/site/admin.js). Every other address
+  // is a static file and never touches this script.
+  "main": "workers/site/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/admin", "/admin/*"]
   },
+  // /admin is behind Cloudflare Access app "Discover Mesilla admin (Charlie only)" (Dec 2, 2026).
+  // The Worker checks Access's signed login token against these on every /admin request. If the
+  // Access app is ever recreated, its new AUD tag goes here, or /admin answers "Not allowed". Not secrets.
+  // Secrets (set in Cloudflare, not here): NOTION_TOKEN (read/write Places), DEPLOY_HOOK (rebuild).
+  "vars": {
+    "ACCESS_TEAM": "quiet-recipe-3d16.cloudflareaccess.com",
+    "ACCESS_AUD": "598f947206e4abdb36dca35d436d7b9c18582f7e39ac66a0b4047555d8839f97"
+  },
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   // Live on discovermesilla.com and www since Nov 29, 2026 (domain in the Live Love Las Cruces
   // Cloudflare account). The workers.dev address still works and is kept out of Google by public/_headers.
   "workers_dev": true,

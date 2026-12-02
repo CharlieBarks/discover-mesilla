@@ -1,0 +1,64 @@
+---
+// Admin bar (Charlie only, Dec 2, 2026). Visit any page with ?admin=on to turn it on for that
+// browser (localStorage dm-admin), ?admin=off to turn it off. Visitors never see it. It is only
+// shortcuts: every button opens a page under /admin/, which is behind Charlie's Cloudflare Access
+// login, so on anyone else's device it does nothing they can use. With the bar on, Track.astro
+// doesn't count the visit.
+//
+// On a listing page (place passed in): Edit, Hide, Open in Notion. On every page: Review queue
+// (with how many are waiting, when signed in) and Publish now.
+const { place } = Astro.props;
+const notion = place?.id ? `https://www.notion.so/${place.id}` : '';
+---
+<aside class="admin-bar" data-admin-bar hidden aria-label="Admin">
+  <div class="wrap admin-bar__inner">
+    <p class="admin-bar__title">Admin{place && <span> · {place.name}</span>}</p>
+    <div class="admin-bar__actions">
+      {place?.id && (
+        <>
+          <a href={`/admin/edit/?id=${place.id}`}>Edit listing</a>
+          <a href={`/admin/edit/?id=${place.id}&act=hide`}>Hide listing</a>
+          <a href={notion} target="_blank" rel="noopener">Open in Notion</a>
+        </>
+      )}
+      <a href="/admin/" data-admin-queue>Review queue</a>
+      <a href="/admin/?act=publish">Publish now</a>
+      <a href="?admin=off" class="admin-bar__off">Turn off</a>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    try {
+      var u = new URL(location.href), a = u.searchParams.get('admin');
+      if (a === 'on') localStorage.setItem('dm-admin', '1');
+      if (a === 'off') localStorage.removeItem('dm-admin');
+      if (a !== null) { u.searchParams.delete('admin'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+      if (localStorage.getItem('dm-admin') !== '1') return;
+    } catch (e) { return; }
+    var bar = document.querySelector('[data-admin-bar]');
+    if (!bar) return;
+    bar.hidden = false;
+    // How many are waiting. Works once Charlie has signed in to /admin on this browser; otherwise
+    // Access sends a login page instead, the fetch fails, and the link keeps its plain label.
+    var q = bar.querySelector('[data-admin-queue]');
+    fetch('/admin/api/count', { credentials: 'same-origin', redirect: 'error' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.waiting > 0) { q.textContent = 'Review queue (' + j.waiting + ' waiting)'; q.classList.add('is-waiting'); } })
+      .catch(function () {});
+  })();
+</script>
+
+<style>
+  .admin-bar { background: var(--dm-ink); color: var(--dm-plaster); font-size: 0.9375rem; }
+  .admin-bar__inner { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; padding-block: 8px; }
+  .admin-bar__title { font-weight: 700; }
+  .admin-bar__title span { font-weight: 400; color: var(--dm-on-dark-muted); }
+  .admin-bar__actions { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .admin-bar a { color: var(--dm-plaster); display: inline-block; padding-block: 8px; }
+  .admin-bar a:hover { color: var(--dm-sun); }
+  .admin-bar a.is-waiting { color: var(--dm-sun); font-weight: 700; }
+  .admin-bar__off { color: var(--dm-on-dark-muted) !important; }
+  .admin-bar :focus-visible { outline-color: var(--dm-sun); }
+</style>

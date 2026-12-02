@@ -14,7 +14,7 @@ Adapted from Kevin Geary's free training files ([gearyco-agentic-web-design](htt
 | Las Cruces Events | `CharlieBarks/lc-events-calendar` | The community events calendar (replacing CitySpark) |
 | Discover Mesilla | `CharlieBarks/discover-mesilla` | A local's visitor guide to Old Mesilla and the plaza: shops, food, lodging, history |
 
-All four are Astro, hosted on Cloudflare, and deploy on every push to `main`. The first three share the same listing system: Notion or feeds as the source, private edit links, a Review queue, and Trusted Editors. Discover Mesilla reads Notion too but has no edit links or Review queue yet (see its SITE.md).
+All four are Astro, hosted on Cloudflare, and deploy on every push to `main`. The first three share the same listing system: Notion or feeds as the source, private edit links, a Review queue, and Trusted Editors. Discover Mesilla reads Notion too and has a Review queue and admin bar (Dec 2, 2026), but no private edit links or Trusted Editors (see its SITE.md).
 
 ## Stack
 

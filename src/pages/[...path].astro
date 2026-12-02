@@ -93,6 +93,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
   image={place?.photo || (article?.image ? `/img/${article.image}.jpg` : '')}
   imageAlt={place?.photoAlt || article?.imageAlt || ''}
   type={article ? 'article' : 'website'}
+  adminPlace={place ? { id: place.id, name: place.name } : null}
 >
   {place && (
     <article class="listing">
