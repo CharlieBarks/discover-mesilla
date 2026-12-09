@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Signup from '../components/Signup.astro';
 import PlaceRow from '../components/PlaceRow.astro';
-import { SITE, places, inSection, sectionFor, out, utm, prettyPhone, telLink, mapsLink, postalAddress, SCHEMA_TYPE } from '../lib/site.js';
+import { SITE, places, inSection, sectionFor, out, utm, prettyPhone, telLink, mapsLink, postalAddress, SCHEMA_TYPE, photoSrcset } from '../lib/site.js';
 import { articles } from '../lib/articles.js';
 
 const PHOTOS = import.meta.glob('../assets/*.jpg', { eager: true });
@@ -113,7 +113,7 @@ const fmtDate = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDa
           </div>
           <aside class="listing__card" aria-label={`${place.name} details`}>
             {place.photo
-              ? <img class="listing__photo" src={place.photo} alt={place.photoAlt} width="600" height="450" />
+              ? <img class="listing__photo" src={place.photo} srcset={photoSrcset(place)} sizes="(min-width: 510px) 460px, calc(100vw - 32px)" alt={place.photoAlt} width="600" height="450" />
               : <div class="listing__poster" aria-hidden="true"><span>{place.name}</span></div>}
             <dl class="listing__facts">
               {place.address && (<><dt>Address</dt><dd>{place.address}<br /><a href={mapsLink(place)} data-track="directions">Get directions</a>{place.lat != null && <a href={`/map/?place=${encodeURIComponent(place.slug)}`}>See it on the map</a>}</dd></>)}

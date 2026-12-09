@@ -65,6 +65,11 @@ export const places = placesRaw.map((p) => {
   };
 });
 
+// srcset of the WebP copies the build made of a listing photo (see keepPhoto in scripts/sync.mjs).
+// Empty when there are none (local photos, or a failed WebP), so the page just uses the JPEG.
+export const photoSrcset = (place) => (place.photoWebp || [])
+  .map((w) => `${place.photo.replace(/\.jpg$/, `-${w}.webp`)} ${w}w`).join(', ') || undefined;
+
 // Sections of the site. `categories` = Notion Category values shown there.
 export const SECTIONS = [
   {

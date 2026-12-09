@@ -1,5 +1,6 @@
 ---
 // One listing in a section list: a ledger row, with a photo when the place has an approved one.
+import { photoSrcset } from '../lib/site.js';
 const { place } = Astro.props;
 const first = place.description.split(/\n+/)[0];
 const blurb = first.length > 170 ? first.slice(0, first.lastIndexOf(' ', 165)) + '…' : first;
@@ -7,7 +8,7 @@ const blurb = first.length > 170 ? first.slice(0, first.lastIndexOf(' ', 165)) +
 <li class="place-row" data-featured={place.featured ? 'true' : undefined}>
   <a class="place-row__link" href={place.path}>
     {place.photo
-      ? <img class="place-row__photo" src={place.photo} alt="" width="160" height="120" loading="lazy" decoding="async" />
+      ? <img class="place-row__photo" src={place.photo} srcset={photoSrcset(place)} sizes="(max-width: 520px) 76px, 120px" alt="" width="160" height="120" loading="lazy" decoding="async" />
       : <span class="place-row__initial" aria-hidden="true">{place.name.replace(/^(The|La|Los|El)\s+/i, '').charAt(0)}</span>}
     <span class="place-row__text">
       <span class="place-row__name">{place.name}</span>
