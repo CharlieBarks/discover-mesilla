@@ -69,9 +69,12 @@ function value(page, name) {
 }
 
 // Photos are downloaded at build time and resized, so pages load fast and never depend on
-// Notion's expiring links. `size` is the longest side in pixels.
+// Notion's expiring links. `size` is the longest side in pixels. Besides the JPEG (used for
+// social share images), each photo gets small WebP copies so a phone or a list thumbnail never
+// downloads the full 1600px file. Returns { src, webp } where webp lists the widths written.
+const PHOTO_WEBP_WIDTHS = [240, 480, 720, 960];
 async function keepPhoto(src, dest, size = 1600) {
-  if (!src) return '';
+  if (!src) return { src: '', webp: [] };
   try {
     const res = await fetch(src, { redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -81,10 +84,23 @@ async function keepPhoto(src, dest, size = 1600) {
     const file = path.join(MEDIA_DIR, `${dest}.jpg`);
     await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(file, out);
-    return `/media/${dest}.jpg`;
+    const webp = [];
+    try {
+      const { width = 0 } = await sharp(out).metadata();
+      for (const w of PHOTO_WEBP_WIDTHS) {
+        if (w > width && webp.length) break; // never upscale; always keep at least the smallest
+        await sharp(out).resize({ width: Math.min(w, width) }).webp({ quality: 75 })
+          .toFile(path.join(MEDIA_DIR, `${dest}-${w}.webp`));
+        webp.push(w);
+      }
+    } catch (err) {
+      console.warn(`sync: ! Couldn't make WebP of photo for ${dest} (the page uses the JPEG): ${err.message}`);
+      webp.length = 0;
+    }
+    return { src: `/media/${dest}.jpg`, webp };
   } catch (err) {
     console.warn(`sync: couldn't save a photo for ${dest}: ${err.message}`);
-    return '';
+    return { src: '', webp: [] };
   }
 }
 
@@ -121,7 +137,9 @@ async function syncPlaces() {
     const photos = value(page, 'Photo');
     const rights = value(page, 'Photo Rights');
     if (PHOTO_OK.includes(rights) && photos.length) {
-      place.photo = await keepPhoto(photos[0], `places/${place.slug}`);
+      const kept = await keepPhoto(photos[0], `places/${place.slug}`);
+      place.photo = kept.src;
+      if (kept.webp.length) place.photoWebp = kept.webp;
     }
     // Charlie's own photos are covered by the footer ("Photos by Charlie Barks unless noted").
     // Only owner-provided photos get a credit line on the page.

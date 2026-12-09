@@ -25,6 +25,9 @@
   // Live on discovermesilla.com and www since Nov 29, 2026 (domain in the Live Love Las Cruces
   // Cloudflare account). The workers.dev address still works and is kept out of Google by public/_headers.
   "workers_dev": true,
+  // Branch builds get their own preview link (https://<branch>-discover-mesilla.<account>.workers.dev).
+  // Without this, Cloudflare turns preview links off once a Worker has custom domains.
+  "preview_urls": true,
   "previews": {},
   "routes": [
     { "pattern": "discovermesilla.com", "custom_domain": true },
